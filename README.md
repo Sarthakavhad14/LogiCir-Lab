@@ -66,11 +66,7 @@ Then just open `index.html` in any browser.
 
 ---
 
-## 📸 Screenshots
 
-_Add screenshots here_
-
-<!-- ![K-map solver](screenshots/kmap.png) -->
 
 ---
 
@@ -78,7 +74,7 @@ _Add screenshots here_
 
 DEAM (ML2304) Course Project, Vishwakarma Institute of Technology, Pune
 
-- **Sarthak N. Avhad**: _your role_
+- **Sarthak N. Avhad**
 - Mahi R. Salode
 - Gitanjali J. Salunke
 - Sanskar P. Hedau
