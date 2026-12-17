@@ -1,0 +1,2251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LogiCir Lab — Digital Electronics & Microprocessors Laboratory</title>
+  
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;750;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========================================================================
+       1. Top Navbar
+       ======================================================================== -->
+  <header class="navbar" id="topNavbar">
+    <div class="container nav-inner">
+      <!-- Brand Logo & Name -->
+      <a href="#heroSection" class="brand-wrapper" id="brandHomeLink">
+        <svg class="brand-logo-svg" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="11" cy="14" r="8" stroke="#8b7cf6" stroke-width="2.2" fill="rgba(139, 124, 246, 0.15)"/>
+          <circle cx="17" cy="14" r="8" stroke="#22c55e" stroke-width="2.2" fill="rgba(34, 197, 94, 0.12)"/>
+        </svg>
+        <span class="brand-title">
+          <span class="brand-brace">{</span>
+          <span class="brand-name-main">LogiCir</span>
+          <span class="brand-name-sub">Lab</span>
+          <span class="brand-brace">}</span>
+          <span class="brand-status-dot" title="Core Logic Engine Online"></span>
+        </span>
+      </a>
+
+      <!-- Primary Tab Switchers -->
+      <nav class="nav-links" id="mainNavTabs">
+        <button class="nav-link-btn active" data-tab-target="tab1">
+          <span class="nav-num">01</span> Number Systems & Logic
+        </button>
+        <button class="nav-link-btn" data-tab-target="tab2">
+          <span class="nav-num">02</span> Combinational Circuits
+        </button>
+        <button class="nav-link-btn" data-tab-target="tab3">
+          <span class="nav-num">03</span> Sequential & Counters
+        </button>
+      </nav>
+
+      <!-- Action Button -->
+      <div class="nav-actions">
+        <a href="#workbenchContainer" class="btn btn-ghost btn-sm" id="btnLaunchSim">
+          Start conversions ↓
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       2. Hero & Dashboard Area
+       ======================================================================== -->
+  <section class="hero-section" id="heroSection">
+    <div class="container">
+      <div class="hero-header">
+        <span class="hero-tag">DEAM VIRTUAL LABORATORY · ACADEMIC WORKBENCH</span>
+        <h1 class="hero-title">
+          Interactive <span>Digital Electronics</span> Simulator
+        </h1>
+        <p class="hero-subtitle">
+          A high-precision educational workbench for digital logic design: explore number system conversions, 
+          K-map minimization, combinational gate networks, and sequential flip-flop/counter architectures with live SVG circuits and strict semantic state coloring.
+        </p>
+      </div>
+
+      <!-- 3 Module Overview Cards -->
+      <div class="modules-grid">
+        <!-- Module Card 1 -->
+        <div class="module-card active-tab-card" data-tab-target="tab1">
+          <div class="module-card-top">
+            <div class="module-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <path d="M7 8h10M7 12h4m-4 4h7"/>
+              </svg>
+            </div>
+            <span class="module-tag">6 Tools</span>
+          </div>
+          <h3 class="module-card-title">Number Systems & Boolean Logic</h3>
+          <p class="module-card-desc">
+            Base conversions with step-by-step division, BCD nibbles, Excess-3 & Gray codes, canonical SOP/POS truth tables, and 2/3/4-variable K-Map solver.
+          </p>
+          <div class="module-card-link">Open Number Systems & Logic →</div>
+        </div>
+
+        <!-- Module Card 2 -->
+        <div class="module-card" data-tab-target="tab2">
+          <div class="module-card-top">
+            <div class="module-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="6" cy="6" r="3"/>
+                <circle cx="6" cy="18" r="3"/>
+                <circle cx="18" cy="12" r="3"/>
+                <path d="M9 6h4l3 4M9 18h4l3-4"/>
+              </svg>
+            </div>
+            <span class="module-tag">9 Circuits</span>
+          </div>
+          <h3 class="module-card-title">Combinational Digital Circuits</h3>
+          <p class="module-card-desc">
+            Half & Full Adders, Half & Full Subtractors, 2:1/4:1 Multiplexers, 1:4 Demux, Priority Encoders, 2:4 Decoders, and BCD Adders with +6 correction.
+          </p>
+          <div class="module-card-link">Open Combinational Circuits →</div>
+        </div>
+
+        <!-- Module Card 3 -->
+        <div class="module-card" data-tab-target="tab3">
+          <div class="module-card-top">
+            <div class="module-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+              </svg>
+            </div>
+            <span class="module-tag">8 Architectures</span>
+          </div>
+          <h3 class="module-card-title">Sequential Circuits & Counters</h3>
+          <p class="module-card-desc">
+            SR, JK, D, and T Flip-Flops with 4 synchronized tables (Truth, Characteristic, Excitation, Equation), plus 3-bit Up, Down, Up/Down, and Ripple Counters.
+          </p>
+          <div class="module-card-link">Open Sequential & Counters →</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3. Main Tab Container & Modules
+       ======================================================================== -->
+  <main class="container tab-content-container" id="workbenchContainer">
+
+    <!-- ====================================================================
+         TAB 1: Number Systems, Digital Codes & Boolean Logic
+         ==================================================================== -->
+    <div class="tab-pane active" id="tab1">
+      <div class="tab-header-block" style="margin-bottom: 2rem;">
+        <span class="section-tag"> Module 01 </span>
+        <h2 class="section-title">Number Systems, Codes & Boolean Engine</h2>
+        <p class="section-desc">
+          Interactive conversion engines with mathematical step derivations, bit-level transformations, Gray code XOR cascades, canonical SOP/POS table generator, and dynamic K-Map simplification.
+        </p>
+        <div class="badge-pill">
+          <span class="pill-dot emerald"></span>
+          <span>Module 01 · 6 Active Tool</span>
+        </div>
+      </div>
+
+      <!-- 1.1 Number System Converter -->
+      <div class="terminal-window" id="modNumConverter">
+        <div class="terminal-header">
+          <div class="terminal-dots">
+            <span class="terminal-dot dot-red"></span>
+            <span class="terminal-dot dot-yellow"></span>
+            <span class="terminal-dot dot-green"></span>
+          </div>
+          <div class="terminal-title">
+            <span>step-by-step base converter</span> 
+          </div>
+          <div class="terminal-status">
+            <span class="terminal-status-dot"></span> READY
+          </div>
+        </div>
+        <div class="terminal-body">
+          <div class="tool-layout">
+            <div class="tool-controls">
+              <div class="control-group">
+                <label class="control-label" for="numInputVal">
+                  Input Value <span class="hint">Integer or Radix form</span>
+                </label>
+                <input type="text" id="numInputVal" class="input-field" value="25" placeholder="e.g. 25, 11001, 7F">
+              </div>
+
+              <div class="control-group">
+                <label class="control-label" for="numSourceBase">Source Radix (Base)</label>
+                <select id="numSourceBase" class="select-field">
+                  <option value="10" selected>Decimal (Base 10)</option>
+                  <option value="2">Binary (Base 2)</option>
+                  <option value="8">Octal (Base 8)</option>
+                  <option value="16">Hexadecimal (Base 16)</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label">Quick Presets</label>
+                <div class="presets-row">
+                  <button class="preset-btn" onclick="setNumberPreset('25', '10')">Dec 25</button>
+                  <button class="preset-btn" onclick="setNumberPreset('101011', '2')">Bin 101011</button>
+                  <button class="preset-btn" onclick="setNumberPreset('77', '8')">Oct 77</button>
+                  <button class="preset-btn" onclick="setNumberPreset('2AF', '16')">Hex 2AF</button>
+                  <button class="preset-btn" onclick="setNumberPreset('255', '10')">Dec 255</button>
+                </div>
+              </div>
+
+              <button class="btn btn-primary btn-block" id="btnConvertNum" onclick="runNumberConversion()">
+                Compute Step-by-Step Conversion
+              </button>
+            </div>
+
+            <div class="tool-preview">
+              <div class="formula-display">
+                <span class="formula-tag">MULTI-BASE REPRESENTATIONS</span>
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.65rem; margin-top: 0.35rem;">
+                  <div>
+                    <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted);">DECIMAL (10):</span>
+                    <div id="resDec" class="formula-pill" style="font-size: 0.88rem; width: 100%;">25</div>
+                  </div>
+                  <div>
+                    <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted);">BINARY (2):</span>
+                    <div id="resBin" class="formula-pill" style="font-size: 0.88rem; width: 100%; color: var(--accent-secondary);">11001</div>
+                  </div>
+                  <div>
+                    <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted);">OCTAL (8):</span>
+                    <div id="resOct" class="formula-pill" style="font-size: 0.88rem; width: 100%;">31</div>
+                  </div>
+                  <div>
+                    <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-muted);">HEXADECIMAL (16):</span>
+                    <div id="resHex" class="formula-pill" style="font-size: 0.88rem; width: 100%;">19</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Console Step-by-Step Output -->
+              <div class="console-output">
+                <div class="console-header">
+                  <span class="console-tag">CONSOLE OUTPUT · MATHEMATICAL DERIVATION</span>
+                  <span class="badge-pill" style="padding: 0.15rem 0.45rem; font-size: 0.68rem;">Verified Base Alg</span>
+                </div>
+                <div class="console-body" id="numStepsConsole">
+                  <!-- Generated via script.js -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.2 BCD (Binary Coded Decimal) Converter -->
+      <div class="terminal-window" id="modBCD">
+        <div class="terminal-header">
+          <div class="terminal-dots">
+            <span class="terminal-dot dot-red"></span>
+            <span class="terminal-dot dot-yellow"></span>
+            <span class="terminal-dot dot-green"></span>
+          </div>
+          <div class="terminal-title">
+            <span>BCD_Encoder</span> — Binary Coded Decimal (8421 code)
+          </div>
+          <div class="terminal-status">
+            <span class="terminal-status-dot"></span> READY
+          </div>
+        </div>
+        <div class="terminal-body">
+          <div class="tool-layout">
+            <div class="tool-controls">
+              <div class="control-group">
+                <label class="control-label" for="bcdInputVal">
+                  Decimal Integer <span class="hint">0 to 99999</span>
+                </label>
+                <input type="number" id="bcdInputVal" class="input-field" value="592" min="0" max="99999">
+              </div>
+
+              <div class="control-group">
+                <label class="control-label">Quick Presets</label>
+                <div class="presets-row">
+                  <button class="preset-btn" onclick="setBcdPreset(9)">Digit 9</button>
+                  <button class="preset-btn" onclick="setBcdPreset(25)">25</button>
+                  <button class="preset-btn" onclick="setBcdPreset(592)">592</button>
+                  <button class="preset-btn" onclick="setBcdPreset(8421)">8421</button>
+                  <button class="preset-btn" onclick="setBcdPreset(9047)">9047</button>
+                </div>
+              </div>
+
+              <div class="console-output" style="margin-top: 0.5rem;">
+                <div class="console-header">
+                  <span class="console-tag">BCD SPECIFICATION</span>
+                </div>
+                <div class="console-body" style="font-size: 0.75rem;">
+                  <div>• Weighted 8-4-2-1 natural BCD code.</div>
+                  <div>• Each decimal digit [0-9] encodes into 4 bits.</div>
+                  <div>• Combinations 1010 to 1111 (10-15) are strictly invalid.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tool-preview">
+              <div class="control-label">
+                <span>VISUALLY GROUPED 4-BIT NIBBLES</span>
+                <span class="hint" id="bcdValidStatus" style="color: var(--accent-secondary);">Valid BCD Pattern</span>
+              </div>
+
+              <div class="nibbles-row" id="bcdNibblesContainer">
+                <!-- Injected via script.js -->
+              </div>
+
+              <div class="console-output">
+                <div class="console-header">
+                  <span class="console-tag">STEP-BY-STEP DIGIT DECOMPOSITION</span>
+                </div>
+                <div class="console-body" id="bcdConsoleOutput">
+                  <!-- Injected via script.js -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.3 Excess-3 Code Converter -->
+      <div class="terminal-window" id="modExcess3">
+        <div class="terminal-header">
+          <div class="terminal-dots">
+            <span class="terminal-dot dot-red"></span>
+            <span class="terminal-dot dot-yellow"></span>
+            <span class="terminal-dot dot-green"></span>
+          </div>
+          <div class="terminal-title">
+            <span>Excess3_Code</span> — Unweighted Self-Complementing Code (+0011)
+          </div>
+          <div class="terminal-status">
+            <span class="terminal-status-dot"></span> READY
+          </div>
+        </div>
+        <div class="terminal-body">
+          <div class="tool-layout">
+            <div class="tool-controls">
+              <div class="control-group">
+                <label class="control-label" for="xs3Direction">Conversion Mode</label>
+                <select id="xs3Direction" class="select-field" onchange="runExcess3Conversion()">
+                  <option value="dec_to_xs3">Decimal → Excess-3 (+0011)</option>
+                  <option value="xs3_to_dec">Excess-3 → Decimal (-0011)</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label" for="xs3InputVal">
+                  Input Value <span class="hint" id="xs3InputHint">Decimal string (e.g. 5)</span>
+                </label>
+                <input type="text" id="xs3InputVal" class="input-field" value="5">
+              </div>
+
+              <div class="control-group">
+                <label class="control-label">Quick Presets</label>
+                <div class="presets-row">
+                  <button class="preset-btn" onclick="setXs3Preset('0')">0</button>
+                  <button class="preset-btn" onclick="setXs3Preset('5')">5 (Test Case)</button>
+                  <button class="preset-btn" onclick="setXs3Preset('9')">9</button>
+                  <button class="preset-btn" onclick="setXs3Preset('25')">25</button>
+                  <button class="preset-btn" onclick="setXs3Preset('74')">74</button>
+                </div>
+              </div>
+
+              <button class="btn btn-primary btn-block" onclick="runExcess3Conversion()">
+                Compute Excess-3 Conversion
+              </button>
+            </div>
+
+            <div class="tool-preview">
+              <div class="formula-display">
+                <span class="formula-tag">CONVERSION RESULT</span>
+                <div id="xs3ResultPill" class="formula-pill" style="font-size: 1.1rem; color: var(--accent-secondary);">
+                  Excess-3: 1000
+                </div>
+              </div>
+
+              <!-- Console steps -->
+              <div class="console-output">
+                <div class="console-header">
+                  <span class="console-tag">WORKED STEPS: BCD + 0011</span>
+                </div>
+                <div class="console-body" id="xs3ConsoleOutput">
+                  <!-- Injected via script.js -->
+                </div>
+              </div>
+
+              <!-- 0-9 Reference Table -->
+              <div class="table-wrapper" style="max-height: 180px;">
+                <table class="truth-table">
+                  <thead>
+                    <tr>
+                      <th>Decimal Digit</th>
+                      <th>8421 BCD</th>
+                      <th>+ 0011 (3)</th>
+                      <th>Excess-3 (XS-3)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="xs3RefTableBody">
+                    <!-- Populated dynamically -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.4 Gray Code Converter -->
+      <div class="terminal-window" id="modGrayCode">
+        <div class="terminal-header">
+          <div class="terminal-dots">
+            <span class="terminal-dot dot-red"></span>
+            <span class="terminal-dot dot-yellow"></span>
+            <span class="terminal-dot dot-green"></span>
+          </div>
+          <div class="terminal-title">
+            <span>gray_transcoder.v</span> — reflected binary unit-distance code
+          </div>
+          <div class="terminal-status">
+            <span class="terminal-status-dot"></span> READY
+          </div>
+        </div>
+        <div class="terminal-body">
+          <div class="tool-layout">
+            <div class="tool-controls">
+              <div class="control-group">
+                <label class="control-label" for="grayDirection">Direction</label>
+                <select id="grayDirection" class="select-field" onchange="runGrayConversion()">
+                  <option value="bin_to_gray">Binary → Gray Code (XOR adjacent)</option>
+                  <option value="gray_to_bin">Gray Code → Binary (Cascade XOR)</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label" for="grayInputVal">
+                  Input Bitstream <span class="hint">0s and 1s only</span>
+                </label>
+                <input type="text" id="grayInputVal" class="input-field" value="1011">
+              </div>
+
+              <div class="control-group">
+                <label class="control-label">Quick Presets</label>
+                <div class="presets-row">
+                  <button class="preset-btn" onclick="setGrayPreset('1011')">1011</button>
+                  <button class="preset-btn" onclick="setGrayPreset('1100')">1100</button>
+                  <button class="preset-btn" onclick="setGrayPreset('1111')">1111</button>
+                  <button class="preset-btn" onclick="setGrayPreset('1001')">1001</button>
+                  <button class="preset-btn" onclick="setGrayPreset('01010')">01010</button>
+                </div>
+              </div>
+
+              <button class="btn btn-primary btn-block" onclick="runGrayConversion()">
+                Execute Bitwise Transformation
+              </button>
+            </div>
+
+            <div class="tool-preview">
+              <div class="formula-display">
+                <span class="formula-tag" id="grayResultTitle">// CONVERTED BITSTREAM</span>
+                <div id="grayResultPill" class="formula-pill" style="font-size: 1.15rem; color: var(--accent-secondary);">
+                  Gray: 1110
+                </div>
+              </div>
+
+              <div class="console-output">
+                <div class="console-header">
+                  <span class="console-tag">// BIT-BY-BIT XOR STEP VISUALIZATION</span>
+                </div>
+                <div class="console-body" id="grayStepsConsole">
+                  <!-- Populated via script.js -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.5 SOP / POS from Truth Table Generator -->
+      <div class="terminal-window" id="modSOPPOS">
+        <div class="terminal-header">
+          <div class="terminal-dots">
+            <span class="terminal-dot dot-red"></span>
+            <span class="terminal-dot dot-yellow"></span>
+            <span class="terminal-dot dot-green"></span>
+          </div>
+          <div class="terminal-title">
+            <span>canonical_synth.v</span> — SOP & POS algebraic generator
+          </div>
+          <div class="terminal-status">
+            <span class="terminal-status-dot"></span> READY
+          </div>
+        </div>
+        <div class="terminal-body">
+          <div class="tool-layout wide-controls">
+            <div class="tool-controls">
+              <div class="control-group">
+                <label class="control-label" for="sopVarCount">Variables Count</label>
+                <select id="sopVarCount" class="select-field" onchange="initSopTruthTable()">
+                  <option value="2">2 Variables (A, B) — 4 Rows</option>
+                  <option value="3" selected>3 Variables (A, B, C) — 8 Rows</option>
+                  <option value="4">4 Variables (A, B, C, D) — 16 Rows</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label">Quick Truth Table Presets</label>
+                <div class="presets-row">
+                  <button class="preset-btn" onclick="applySopPreset('parity')">Odd Parity</button>
+                  <button class="preset-btn" onclick="applySopPreset('majority')">Majority (>=2)</button>
+                  <button class="preset-btn" onclick="applySopPreset('all0')">All 0s</button>
+                  <button class="preset-btn" onclick="applySopPreset('all1')">All 1s</button>
+                  <button class="preset-btn" onclick="applySopPreset('invert')">Invert Bits</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label">Test Input State (Active Row Highlight)</label>
+                <div class="bit-toggle-group" id="sopTestSwitches">
+                  <!-- Generated based on variable count -->
+                </div>
+              </div>
+
+              <!-- Interactive Editable Table -->
+              <div class="control-label">
+                <span>INTERACTIVE TRUTH TABLE</span>
+                <span class="hint">Click Y cell to toggle (0 ↔ 1)</span>
+              </div>
+              <div class="table-wrapper" style="max-height: 250px;">
+                <table class="truth-table" id="sopTruthTable">
+                  <!-- Dynamically rendered -->
+                </table>
+              </div>
+            </div>
+
+            <div class="tool-preview">
+              <div class="formula-display">
+                <span class="formula-tag">// CANONICAL SUM OF PRODUCTS (SOP) — MINTERMS</span>
+                <div style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.3rem;" id="sopMintermNotation">
+                  F = Σm(...)
+                </div>
+                <div id="sopExpandedExpr" class="formula-pill" style="font-size: 0.85rem; overflow-x: auto; white-space: nowrap;">
+                  <!-- Expression -->
+                </div>
+              </div>
+
+              <div class="formula-display">
+                <span class="formula-tag">// CANONICAL PRODUCT OF SUMS (POS) — MAXTERMS</span>
+                <div style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.3rem;" id="posMaxtermNotation">
+                  F = ΠM(...)
+                </div>
+                <div id="posExpandedExpr" class="formula-pill" style="font-size: 0.85rem; color: var(--accent-amber); border-color: rgba(251, 191, 36, 0.4); background: var(--accent-amber-subtle); overflow-x: auto; white-space: nowrap;">
+                  <!-- Expression -->
+                </div>
+              </div>
+
+              <div class="console-output">
+                <div class="console-header">
+                  <span class="console-tag">// MINTERM & MAXTERM INDEX METRICS</span>
+                </div>
+                <div class="console-body" id="sopMetricsConsole">
+                  <!-- Populated via script.js -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.6 K-Map (2, 3, 4 Variables) Solver -->
+      <div class="terminal-window" id="modKMap">
+        <div class="terminal-header">
+          <div class="terminal-dots">
+            <span class="terminal-dot dot-red"></span>
+            <span class="terminal-dot dot-yellow"></span>
+            <span class="terminal-dot dot-green"></span>
+          </div>
+          <div class="terminal-title">
+            <span>kmap_minimizer.v</span> — 2/3/4-variable karnaugh map solver
+          </div>
+          <div class="terminal-status">
+            <span class="terminal-status-dot"></span> READY
+          </div>
+        </div>
+        <div class="terminal-body">
+          <div class="tool-layout">
+            <div class="tool-controls">
+              <div class="control-group">
+                <label class="control-label" for="kmapVarSelect">Map Size</label>
+                <select id="kmapVarSelect" class="select-field" onchange="initKMap()">
+                  <option value="2">2 Variables (A, B) — 2×2 Grid</option>
+                  <option value="3">3 Variables (A, BC) — 2×4 Grid</option>
+                  <option value="4" selected>4 Variables (AB, CD) — 4×4 Grid</option>
+                </select>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label" for="kmapMintermInput">
+                  Minterm List <span class="hint">Comma separated (e.g. 0,2,8,10)</span>
+                </label>
+                <input type="text" id="kmapMintermInput" class="input-field" value="0, 2, 8, 10" placeholder="0, 2, 8, 10">
+              </div>
+
+              <div class="control-group">
+                <label class="control-label">Benchmark Pattern Presets</label>
+                <div class="presets-row">
+                  <button class="preset-btn" onclick="applyKMapPreset('corners')">4 Corners (0,2,8,10)</button>
+                  <button class="preset-btn" onclick="applyKMapPreset('quad_center')">Center Quad</button>
+                  <button class="preset-btn" onclick="applyKMapPreset('octet')">8-Cell Octet</button>
+                  <button class="preset-btn" onclick="applyKMapPreset('pair')">Adjacent Pair</button>
+                  <button class="preset-btn" onclick="applyKMapPreset('clear')">Clear Grid</button>
+                </div>
+              </div>
+
+              <div class="btn-group" style="display: flex; gap: 0.5rem;">
+                <button class="btn btn-primary" style="flex: 1;" onclick="applyMintermsFromInput()">Load Minterms</button>
+                <button class="btn btn-ghost" onclick="clearKMap()">Clear</button>
+              </div>
+
+              <div class="console-output" style="margin-top: 0.5rem;">
+                <div class="console-header">
+                  <span class="console-tag">// PRIME IMPLICANTS FOUND</span>
+                </div>
+                <div class="console-body" id="kmapGroupsConsole">
+                  <!-- Group legend and terms -->
+                </div>
+              </div>
+            </div>
+
+            <div class="tool-preview">
+              <div class="control-label">
+                <span>GRAY-CODE INDEXED KARNAUGH GRID</span>
+                <span class="hint">Click any cell to toggle (0 ↔ 1)</span>
+              </div>
+
+              <!-- Centered Interactive Grid Wrap -->
+              <div class="kmap-grid-wrap" id="kmapGridWrap">
+                <table class="kmap-grid" id="kmapTable">
+                  <!-- Rendered via script.js -->
+                </table>
+                <div class="kmap-overlay-layer" id="kmapOverlayLayer">
+                  <!-- Translucent bounding overlays -->
+                </div>
+              </div>
+
+              <div class="formula-display">
+                <span class="formula-tag">// ESSENTIAL MINIMIZED BOOLEAN EXPRESSION (SOP)</span>
+                <div id="kmapMinimizedExpr" class="formula-pill" style="font-size: 1.15rem; color: var(--accent-secondary);">
+                  F = B'D'
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 1 Reference Cards -->
+      <section class="ref-section">
+        <span class="section-tag">// MODULE THEORY REFERENCE</span>
+        <h3 style="font-size: 1.25rem;">Boolean Theorems & Digital Codes Reference</h3>
+        <div class="ref-grid">
+          <div class="ref-card">
+            <span class="ref-card-title">De Morgan's Theorems</span>
+            <div class="ref-formula">(A + B)' = A' · B' &amp; (A · B)' = A' + B'</div>
+            <p class="ref-card-desc">The complement of a logical sum equals the product of the complements; the complement of a logical product equals the sum of the complements.</p>
+          </div>
+          <div class="ref-card">
+            <span class="ref-card-title">Boolean Identities</span>
+            <div class="ref-formula">A + A'B = A + B &amp; A + AB = A</div>
+            <p class="ref-card-desc">Fundamental absorption and distributive rules enable algebraic simplification before or alongside K-map tabular reduction.</p>
+          </div>
+          <div class="ref-card">
+            <span class="ref-card-title">Excess-3 &amp; Gray Principles</span>
+            <div class="ref-formula">XS-3 = BCD + 0011 | G_i = B_{i+1} ⊕ B_i</div>
+            <p class="ref-card-desc">Excess-3 is an unweighted self-complementing code aiding subtraction; Gray code changes only one bit per state transition, eliminating race glitches.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ====================================================================
+         TAB 2: Combinational Digital Circuits
+         ==================================================================== -->
+    <div class="tab-pane" id="tab2">
+      <div class="tab-header-block" style="margin-bottom: 2rem;">
+        <span class="section-tag">// TAB 2 · COMBINATIONAL DIGITAL CIRCUITS</span>
+        <h2 class="section-title">Combinational Logic Architectures</h2>
+        <p class="section-desc">
+          Live simulated combinational gate networks with reactive ANSI/IEEE schematic diagrams, real-time signal wire coloring 
+          (Green = Logic 1, Red = Logic 0), synchronized truth tables, and dynamic output LED banks.
+        </p>
+        <div class="badge-pill">
+          <span class="pill-dot emerald"></span>
+          <span>Module 02 · 9 Combinational Circuits · Live Signal Propagation</span>
+        </div>
+      </div>
+
+      <!-- 2.1 Half Adder -->
+      <div class="terminal-window" id="modHalfAdder">
+        <div class="terminal-header">
+          <div class="terminal-dots">
+            <span class="terminal-dot dot-red"></span>
+            <span class="terminal-dot dot-yellow"></span>
+            <span class="terminal-dot dot-green"></span>
+          </div>
+          <div class="terminal-title">
+            <span>half_adder.v</span> — 2-input binary adder (XOR + AND)
+          </div>
+          <div class="terminal-status">
+            <span class="terminal-status-dot"></span> READY
+          </div>
+        </div>
+        <div class="terminal-body">
+          <div class="tool-layout">
+            <div class="tool-controls">
+              <div class="control-group">
+                <label class="control-label">Input Switches</label>
+                <div class="bit-toggle-group">
+                  <div class="bit-toggle is-0" id="sw_ha_a" onclick="toggleBit('ha_a')">
+                    <span class="bit-label">Input A:</span>
+                    <span class="bit-val" id="val_ha_a">0</span>
+                  </div>
+                  <div class="bit-toggle is-0" id="sw_ha_b" onclick="toggleBit('ha_b')">
+                    <span class="bit-label">Input B:</span>
+                    <span class="bit-val" id="val_ha_b">0</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label">Quick Presets</label>
+                <div class="presets-row">
+                  <button class="preset-btn" onclick="setHAInputs(0, 0)">A=0, B=0</button>
+                  <button class="preset-btn" onclick="setHAInputs(0, 1)">A=0, B=1</button>
+                  <button class="preset-btn" onclick="setHAInputs(1, 0)">A=1, B=0</button>
+                  <button class="preset-btn" onclick="setHAInputs(1, 1)">A=1, B=1</button>
+                </div>
+              </div>
+
+              <!-- Output LED Bank -->
+              <div class="control-label"><span>OUTPUT LED SIGNALS</span></div>
+              <div class="led-bank">
+                <div class="led-item">
+                  <div class="led-bulb led-0" id="led_ha_sum"></div>
+                  <span class="led-label">SUM (S):</span>
+                  <span class="led-val is-0" id="txt_ha_sum">0</span>
+                </div>
+                <div class="led-item">
+                  <div class="led-bulb led-0" id="led_ha_carry"></div>
+                  <span class="led-label">CARRY (C):</span>
+                  <span class="led-val is-0" id="txt_ha_carry">0</span>
+                </div>
+              </div>
+
+              <div class="formula-display">
+                <span class="formula-tag">// BOOLEAN EQUATIONS</span>
+                <div style="font-family: var(--font-mono); font-size: 0.82rem;">
+                  <div>SUM = A ⊕ B</div>
+                  <div>CARRY = A · B</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tool-preview">
+              <!-- Live SVG Circuit Schematic -->
+              <div class="circuit-canvas-wrap">
+                <svg class="circuit-svg" viewBox="0 0 460 210" id="svg_ha">
+                  <!-- Inputs A & B wires -->
+                  <line x1="30" y1="50" x2="160" y2="50" class="wire" id="ha_wire_a1"/>
+                  <line x1="30" y1="90" x2="160" y2="90" class="wire" id="ha_wire_b1"/>
+                  <!-- Jump wires to AND gate -->
+                  <path d="M 80 50 L 80 140 L 160 140" class="wire" id="ha_wire_a2"/>
+                  <path d="M 110 90 L 110 170 L 160 170" class="wire" id="ha_wire_b2"/>
+
+                  <!-- XOR Gate Body -->
+                  <path d="M 160 40 C 175 55 175 85 160 100 C 200 100 220 80 230 70 C 220 60 200 40 160 40 Z" class="gate-body"/>
+                  <path d="M 152 40 C 167 55 167 85 152 100" class="gate-body" fill="none"/>
+                  <text x="185" y="70" class="gate-text">XOR</text>
+
+                  <!-- AND Gate Body -->
+                  <path d="M 160 130 L 195 130 C 215 130 225 142 225 155 C 225 168 215 180 195 180 L 160 180 Z" class="gate-body"/>
+                  <text x="185" y="155" class="gate-text">AND</text>
+
+                  <!-- Output Wires -->
+                  <line x1="230" y1="70" x2="380" y2="70" class="wire" id="ha_wire_sum"/>
+                  <line x1="225" y1="155" x2="380" y2="155" class="wire" id="ha_wire_carry"/>
+
+                  <!-- Labels & Indicator Nodes -->
+                  <text x="15" y="53" class="wire-label">A</text>
+                  <text x="15" y="93" class="wire-label">B</text>
+                  <text x="390" y="74" class="wire-label" style="fill: var(--accent-secondary);">SUM</text>
+                  <text x="390" y="159" class="wire-label" style="fill: var(--accent-amber);">CARRY</text>
+                </svg>
+              </div>
+
+              <!-- Synchronized Truth Table -->
+              <div class="table-wrapper">
+                <table class="truth-table" id="haTruthTable">
+                  <thead>
+                    <tr>
+                      <th>Input A</th>
+                      <th>Input B</th>
+                      <th>SUM (S)</th>
+                      <th>CARRY (C)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr id="ha_row_0"><td>0</td><td>0</td><td class="val-0">0</td><td class="val-0">0</td></tr>
+                    <tr id="ha_row_1"><td>0</td><td>1</td><td class="val-1">1</td><td class="val-0">0</td></tr>
+                    <tr id="ha_row_2"><td>1</td><td>0</td><td class="val-1">1</td><td class="val-0">0</td></tr>
+                    <tr id="ha_row_3"><td>1</td><td>1</td><td class="val-0">0</td><td class="val-amber">1</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.2 Full Adder -->
+      <div class="terminal-window" id="modFullAdder">
+        <div class="terminal-header">
+          <div class="terminal-dots">
+            <span class="terminal-dot dot-red"></span>
+            <span class="terminal-dot dot-yellow"></span>
+            <span class="terminal-dot dot-green"></span>
+          </div>
+          <div class="terminal-title">
+            <span>full_adder.v</span> — 3-input binary adder (A, B, Cin)
+          </div>
+          <div class="terminal-status">
+            <span class="terminal-status-dot"></span> READY
+          </div>
+        </div>
+        <div class="terminal-body">
+          <div class="tool-layout">
+            <div class="tool-controls">
+              <div class="control-group">
+                <label class="control-label">Input Switches</label>
+                <div class="bit-toggle-group">
+                  <div class="bit-toggle is-0" id="sw_fa_a" onclick="toggleBit('fa_a')">
+                    <span class="bit-label">A:</span><span class="bit-val" id="val_fa_a">0</span>
+                  </div>
+                  <div class="bit-toggle is-0" id="sw_fa_b" onclick="toggleBit('fa_b')">
+                    <span class="bit-label">B:</span><span class="bit-val" id="val_fa_b">0</span>
+                  </div>
+                  <div class="bit-toggle is-0" id="sw_fa_cin" onclick="toggleBit('fa_cin')">
+                    <span class="bit-label">Cin:</span><span class="bit-val" id="val_fa_cin">0</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label">Quick Presets</label>
+                <div class="presets-row">
+                  <button class="preset-btn" onclick="setFAInputs(0, 0, 0)">0 + 0 + 0</button>
+                  <button class="preset-btn" onclick="setFAInputs(1, 0, 0)">1 + 0 + 0</button>
+                  <button class="preset-btn" onclick="setFAInputs(1, 1, 0)">1 + 1 + 0</button>
+                  <button class="preset-btn" onclick="setFAInputs(1, 1, 1)">1 + 1 + 1</button>
+                </div>
+              </div>
+
+              <!-- Output LED Bank -->
+              <div class="control-label"><span>OUTPUT LED SIGNALS</span></div>
+              <div class="led-bank">
+                <div class="led-item">
+                  <div class="led-bulb led-0" id="led_fa_sum"></div>
+                  <span class="led-label">SUM (S):</span>
+                  <span class="led-val is-0" id="txt_fa_sum">0</span>
+                </div>
+                <div class="led-item">
+                  <div class="led-bulb led-0" id="led_fa_cout"></div>
+                  <span class="led-label">Cout:</span>
+                  <span class="led-val is-0" id="txt_fa_cout">0</span>
+                </div>
+              </div>
+
+              <div class="formula-display">
+                <span class="formula-tag">// BOOLEAN EQUATIONS</span>
+                <div style="font-family: var(--font-mono); font-size: 0.82rem;">
+                  <div>SUM = A ⊕ B ⊕ Cin</div>
+                  <div>Cout = AB + Cin(A ⊕ B)</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tool-preview">
+              <!-- Live SVG Circuit Schematic -->
+              <div class="circuit-canvas-wrap">
+                <svg class="circuit-svg" viewBox="0 0 520 250" id="svg_fa">
+                  <!-- Inputs A, B, Cin -->
+                  <line x1="30" y1="40" x2="120" y2="40" class="wire" id="fa_w_a"/>
+                  <line x1="30" y1="70" x2="120" y2="70" class="wire" id="fa_w_b"/>
+                  <line x1="30" y1="180" x2="230" y2="180" class="wire" id="fa_w_cin"/>
+
+                  <!-- Internal branch wires -->
+                  <path d="M 60 40 L 60 120 L 130 120" class="wire" id="fa_w_a_branch"/>
+                  <path d="M 80 70 L 80 140 L 130 140" class="wire" id="fa_w_b_branch"/>
+
+                  <!-- Gate 1: XOR1 (A ⊕ B) -->
+                  <path d="M 120 30 C 135 42 135 68 120 80 C 150 80 165 65 175 55 C 165 45 150 30 120 30 Z" class="gate-body"/>
+                  <path d="M 112 30 C 127 42 127 68 112 80" class="gate-body" fill="none"/>
+                  <text x="142" y="55" class="gate-text">XOR1</text>
+                  <line x1="175" y1="55" x2="240" y2="55" class="wire" id="fa_w_xor1"/>
+
+                  <!-- Gate 2: AND1 (AB) -->
+                  <path d="M 130 115 L 160 115 C 175 115 185 125 185 135 C 185 145 175 155 160 155 L 130 155 Z" class="gate-body"/>
+                  <text x="155" y="135" class="gate-text">AND1</text>
+                  <line x1="185" y1="135" x2="350" y2="135" class="wire" id="fa_w_and1"/>
+
+                  <!-- Path XOR1 to XOR2 and AND2 -->
+                  <path d="M 200 55 L 200 95 L 240 95" class="wire" id="fa_w_xor1_branch"/>
+                  <path d="M 215 180 L 215 75 L 240 75" class="wire" id="fa_w_cin_branch"/>
+
+                  <!-- Gate 3: XOR2 (Sum) -->
+                  <path d="M 240 50 C 255 60 255 80 240 90 C 270 90 285 75 295 70 C 285 65 270 50 240 50 Z" class="gate-body"/>
+                  <path d="M 232 50 C 247 60 247 80 232 90" class="gate-body" fill="none"/>
+                  <text x="262" y="70" class="gate-text">XOR2</text>
+                  <line x1="295" y1="70" x2="450" y2="70" class="wire" id="fa_w_sum"/>
+
+                  <!-- Gate 4: AND2 (Cin · (A ⊕ B)) -->
+                  <path d="M 240 85 L 270 85 C 285 85 295 95 295 105 C 295 115 285 125 270 125 L 240 125 Z" class="gate-body"/>
+                  <text x="265" y="105" class="gate-text">AND2</text>
+                  <path d="M 295 105 L 330 105 L 350 160" class="wire" id="fa_w_and2"/>
+
+                  <!-- Gate 5: OR (Cout) -->
+                  <path d="M 350 125 C 365 137 365 163 350 175 C 380 175 395 160 405 150 C 395 140 380 125 350 125 Z" class="gate-body"/>
+                  <text x="375" y="150" class="gate-text">OR</text>
+                  <line x1="405" y1="150" x2="450" y2="150" class="wire" id="fa_w_cout"/>
+
+                  <!-- Labels -->
+                  <text x="15" y="44" class="wire-label">A</text>
+                  <text x="15" y="74" class="wire-label">B</text>
+                  <text x="10" y="184" class="wire-label">Cin</text>
+                  <text x="460" y="74" class="wire-label" style="fill: var(--accent-secondary);">SUM</text>
+                  <text x="460" y="154" class="wire-label" style="fill: var(--accent-amber);">Cout</text>
+                </svg>
+              </div>
+
+              <!-- Full Adder Truth Table -->
+              <div class="table-wrapper" style="max-height: 190px;">
+                <table class="truth-table" id="faTruthTable">
+                  <thead>
+                    <tr>
+                      <th>A</th><th>B</th><th>Cin</th><th>SUM</th><th>Cout</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr id="fa_row_0"><td>0</td><td>0</td><td>0</td><td class="val-0">0</td><td class="val-0">0</td></tr>
+                    <tr id="fa_row_1"><td>0</td><td>0</td><td>1</td><td class="val-1">1</td><td class="val-0">0</td></tr>
+                    <tr id="fa_row_2"><td>0</td><td>1</td><td>0</td><td class="val-1">1</td><td class="val-0">0</td></tr>
+                    <tr id="fa_row_3"><td>0</td><td>1</td><td>1</td><td class="val-0">0</td><td class="val-amber">1</td></tr>
+                    <tr id="fa_row_4"><td>1</td><td>0</td><td>0</td><td class="val-1">1</td><td class="val-0">0</td></tr>
+                    <tr id="fa_row_5"><td>1</td><td>0</td><td>1</td><td class="val-0">0</td><td class="val-amber">1</td></tr>
+                    <tr id="fa_row_6"><td>1</td><td>1</td><td>0</td><td class="val-0">0</td><td class="val-amber">1</td></tr>
+                    <tr id="fa_row_7"><td>1</td><td>1</td><td>1</td><td class="val-1">1</td><td class="val-amber">1</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.3 Half & Full Subtractor (Sub-tabbed Workbench) -->
+      <div class="terminal-window" id="modSubtractor">
+        <div class="terminal-header">
+          <div class="terminal-dots">
+            <span class="terminal-dot dot-red"></span>
+            <span class="terminal-dot dot-yellow"></span>
+            <span class="terminal-dot dot-green"></span>
+          </div>
+          <div class="terminal-title">
+            <span>subtractor_unit.v</span> — half & full binary subtractors
+          </div>
+          <div class="terminal-status">
+            <span class="terminal-status-dot"></span> READY
+          </div>
+        </div>
+        <div class="terminal-tabs">
+          <button class="terminal-subtab active" onclick="switchSubtractorSubTab('half')">Half Subtractor</button>
+          <button class="terminal-subtab" onclick="switchSubtractorSubTab('full')">Full Subtractor</button>
+        </div>
+        <div class="terminal-body">
+          <!-- Half Subtractor View -->
+          <div id="subtractorHalfView" class="tool-layout">
+            <div class="tool-controls">
+              <div class="control-group">
+                <label class="control-label">Half Subtractor Inputs</label>
+                <div class="bit-toggle-group">
+                  <div class="bit-toggle is-0" id="sw_hs_a" onclick="toggleBit('hs_a')">
+                    <span class="bit-label">A:</span><span class="bit-val" id="val_hs_a">0</span>
+                  </div>
+                  <div class="bit-toggle is-0" id="sw_hs_b" onclick="toggleBit('hs_b')">
+                    <span class="bit-label">B:</span><span class="bit-val" id="val_hs_b">0</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label">Quick Presets</label>
+                <div class="presets-row">
+                  <button class="preset-btn" onclick="setHSInputs(0, 0)">0 - 0</button>
+                  <button class="preset-btn" onclick="setHSInputs(0, 1)">0 - 1 (Borrow)</button>
+                  <button class="preset-btn" onclick="setHSInputs(1, 0)">1 - 0</button>
+                  <button class="preset-btn" onclick="setHSInputs(1, 1)">1 - 1</button>
+                </div>
+              </div>
+
+              <div class="control-label"><span>OUTPUT LED SIGNALS</span></div>
+              <div class="led-bank">
+                <div class="led-item">
+                  <div class="led-bulb led-0" id="led_hs_diff"></div>
+                  <span class="led-label">DIFF (D):</span>
+                  <span class="led-val is-0" id="txt_hs_diff">0</span>
+                </div>
+                <div class="led-item">
+                  <div class="led-bulb led-0" id="led_hs_borrow"></div>
+                  <span class="led-label">BORROW (B):</span>
+                  <span class="led-val is-0" id="txt_hs_borrow">0</span>
+                </div>
+              </div>
+
+              <div class="formula-display">
+                <span class="formula-tag">// BOOLEAN EQUATIONS</span>
+                <div style="font-family: var(--font-mono); font-size: 0.82rem;">
+                  <div>DIFF = A ⊕ B</div>
+                  <div>BORROW = A' · B</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tool-preview">
+              <div class="circuit-canvas-wrap">
+                <svg class="circuit-svg" viewBox="0 0 460 210" id="svg_hs">
+                  <!-- Inputs A & B wires -->
+                  <line x1="30" y1="50" x2="160" y2="50" class="wire" id="hs_wire_a1"/>
+                  <line x1="30" y1="90" x2="160" y2="90" class="wire" id="hs_wire_b1"/>
+                  <!-- Jump wires to NOT then AND gate -->
+                  <path d="M 80 50 L 80 140 L 120 140" class="wire" id="hs_wire_a2"/>
+                  <!-- NOT Gate -->
+                  <polygon points="120,130 145,140 120,150" class="gate-body"/>
+                  <circle cx="148" cy="140" r="3" class="gate-body"/>
+                  <line x1="152" y1="140" x2="180" y2="140" class="wire" id="hs_wire_nota"/>
+
+                  <path d="M 100 90 L 100 170 L 180 170" class="wire" id="hs_wire_b2"/>
+
+                  <!-- XOR Gate Body (DIFF) -->
+                  <path d="M 160 40 C 175 55 175 85 160 100 C 200 100 220 80 230 70 C 220 60 200 40 160 40 Z" class="gate-body"/>
+                  <path d="M 152 40 C 167 55 167 85 152 100" class="gate-body" fill="none"/>
+                  <text x="185" y="70" class="gate-text">XOR</text>
+
+                  <!-- AND Gate Body (BORROW) -->
+                  <path d="M 180 130 L 210 130 C 225 130 235 142 235 155 C 235 168 225 180 210 180 L 180 180 Z" class="gate-body"/>
+                  <text x="202" y="155" class="gate-text">AND</text>
+
+                  <!-- Output Wires -->
+                  <line x1="230" y1="70" x2="380" y2="70" class="wire" id="hs_wire_diff"/>
+                  <line x1="235" y1="155" x2="380" y2="155" class="wire" id="hs_wire_borrow"/>
+
+                  <text x="15" y="53" class="wire-label">A</text>
+                  <text x="15" y="93" class="wire-label">B</text>
+                  <text x="390" y="74" class="wire-label" style="fill: var(--accent-secondary);">DIFF</text>
+                  <text x="390" y="159" class="wire-label" style="fill: var(--accent-amber);">BORROW</text>
+                </svg>
+              </div>
+
+              <!-- Half Subtractor Truth Table -->
+              <div class="table-wrapper">
+                <table class="truth-table" id="hsTruthTable">
+                  <thead>
+                    <tr><th>A</th><th>B</th><th>Difference (D)</th><th>Borrow (B)</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr id="hs_row_0"><td>0</td><td>0</td><td class="val-0">0</td><td class="val-0">0</td></tr>
+                    <tr id="hs_row_1"><td>0</td><td>1</td><td class="val-1">1</td><td class="val-amber">1</td></tr>
+                    <tr id="hs_row_2"><td>1</td><td>0</td><td class="val-1">1</td><td class="val-0">0</td></tr>
+                    <tr id="hs_row_3"><td>1</td><td>1</td><td class="val-0">0</td><td class="val-0">0</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Full Subtractor View -->
+          <div id="subtractorFullView" class="tool-layout" style="display: none;">
+            <div class="tool-controls">
+              <div class="control-group">
+                <label class="control-label">Full Subtractor Inputs</label>
+                <div class="bit-toggle-group">
+                  <div class="bit-toggle is-0" id="sw_fs_a" onclick="toggleBit('fs_a')">
+                    <span class="bit-label">A:</span><span class="bit-val" id="val_fs_a">0</span>
+                  </div>
+                  <div class="bit-toggle is-0" id="sw_fs_b" onclick="toggleBit('fs_b')">
+                    <span class="bit-label">B:</span><span class="bit-val" id="val_fs_b">0</span>
+                  </div>
+                  <div class="bit-toggle is-0" id="sw_fs_bin" onclick="toggleBit('fs_bin')">
+                    <span class="bit-label">Bin:</span><span class="bit-val" id="val_fs_bin">0</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label">Quick Presets</label>
+                <div class="presets-row">
+                  <button class="preset-btn" onclick="setFSInputs(0, 0, 0)">0 - 0 - 0</button>
+                  <button class="preset-btn" onclick="setFSInputs(0, 1, 0)">0 - 1 - 0</button>
+                  <button class="preset-btn" onclick="setFSInputs(0, 1, 1)">0 - 1 - 1</button>
+                  <button class="preset-btn" onclick="setFSInputs(1, 1, 1)">1 - 1 - 1</button>
+                </div>
+              </div>
+
+              <div class="control-label"><span>OUTPUT LED SIGNALS</span></div>
+              <div class="led-bank">
+                <div class="led-item">
+                  <div class="led-bulb led-0" id="led_fs_diff"></div>
+                  <span class="led-label">DIFF (D):</span>
+                  <span class="led-val is-0" id="txt_fs_diff">0</span>
+                </div>
+                <div class="led-item">
+                  <div class="led-bulb led-0" id="led_fs_bout"></div>
+                  <span class="led-label">Bout:</span>
+                  <span class="led-val is-0" id="txt_fs_bout">0</span>
+                </div>
+              </div>
+
+              <div class="formula-display">
+                <span class="formula-tag">// BOOLEAN EQUATIONS</span>
+                <div style="font-family: var(--font-mono); font-size: 0.82rem;">
+                  <div>DIFF = A ⊕ B ⊕ Bin</div>
+                  <div>Bout = A'B + Bin(A ⊕ B)'</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tool-preview">
+              <div class="table-wrapper" style="max-height: 250px;">
+                <table class="truth-table" id="fsTruthTable">
+                  <thead>
+                    <tr><th>A</th><th>B</th><th>Bin</th><th>Difference (D)</th><th>Borrow Out (Bout)</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr id="fs_row_0"><td>0</td><td>0</td><td>0</td><td class="val-0">0</td><td class="val-0">0</td></tr>
+                    <tr id="fs_row_1"><td>0</td><td>0</td><td>1</td><td class="val-1">1</td><td class="val-amber">1</td></tr>
+                    <tr id="fs_row_2"><td>0</td><td>1</td><td>0</td><td class="val-1">1</td><td class="val-amber">1</td></tr>
+                    <tr id="fs_row_3"><td>0</td><td>1</td><td>1</td><td class="val-0">0</td><td class="val-amber">1</td></tr>
+                    <tr id="fs_row_4"><td>1</td><td>0</td><td>0</td><td class="val-1">1</td><td class="val-0">0</td></tr>
+                    <tr id="fs_row_5"><td>1</td><td>0</td><td>1</td><td class="val-0">0</td><td class="val-0">0</td></tr>
+                    <tr id="fs_row_6"><td>1</td><td>1</td><td>0</td><td class="val-0">0</td><td class="val-0">0</td></tr>
+                    <tr id="fs_row_7"><td>1</td><td>1</td><td>1</td><td class="val-1">1</td><td class="val-amber">1</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.4 Multiplexer (2:1 and 4:1) -->
+      <div class="terminal-window" id="modMux">
+        <div class="terminal-header">
+          <div class="terminal-dots">
+            <span class="terminal-dot dot-red"></span>
+            <span class="terminal-dot dot-yellow"></span>
+            <span class="terminal-dot dot-green"></span>
+          </div>
+          <div class="terminal-title">
+            <span>mux_selector.v</span> — data selector with active path routing
+          </div>
+          <div class="terminal-status">
+            <span class="terminal-status-dot"></span> READY
+          </div>
+        </div>
+        <div class="terminal-tabs">
+          <button class="terminal-subtab active" onclick="switchMuxMode('4to1')">4:1 Multiplexer</button>
+          <button class="terminal-subtab" onclick="switchMuxMode('2to1')">2:1 Multiplexer</button>
+        </div>
+        <div class="terminal-body">
+          <!-- 4:1 Multiplexer View -->
+          <div id="mux4to1View" class="tool-layout">
+            <div class="tool-controls">
+              <!-- Select Lines -->
+              <div class="control-group">
+                <label class="control-label">Select Lines (Routing Address)</label>
+                <div class="bit-toggle-group">
+                  <div class="bit-toggle is-0" id="sw_mux4_s1" onclick="toggleBit('mux4_s1')">
+                    <span class="bit-label">S1:</span><span class="bit-val" id="val_mux4_s1">0</span>
+                  </div>
+                  <div class="bit-toggle is-0" id="sw_mux4_s0" onclick="toggleBit('mux4_s0')">
+                    <span class="bit-label">S0:</span><span class="bit-val" id="val_mux4_s0">0</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Data Inputs -->
+              <div class="control-group">
+                <label class="control-label">Data Inputs (I0 to I3)</label>
+                <div class="bit-toggle-group" style="flex-wrap: wrap;">
+                  <div class="bit-toggle is-0" id="sw_mux4_i0" onclick="toggleBit('mux4_i0')">
+                    <span class="bit-label">I0:</span><span class="bit-val" id="val_mux4_i0">0</span>
+                  </div>
+                  <div class="bit-toggle is-1" id="sw_mux4_i1" onclick="toggleBit('mux4_i1')">
+                    <span class="bit-label">I1:</span><span class="bit-val" id="val_mux4_i1">1</span>
+                  </div>
+                  <div class="bit-toggle is-0" id="sw_mux4_i2" onclick="toggleBit('mux4_i2')">
+                    <span class="bit-label">I2:</span><span class="bit-val" id="val_mux4_i2">0</span>
+                  </div>
+                  <div class="bit-toggle is-1" id="sw_mux4_i3" onclick="toggleBit('mux4_i3')">
+                    <span class="bit-label">I3:</span><span class="bit-val" id="val_mux4_i3">1</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="control-label"><span>SELECTED OUTPUT LED</span></div>
+              <div class="led-bank">
+                <div class="led-item">
+                  <div class="led-bulb led-0" id="led_mux4_y"></div>
+                  <span class="led-label">Output Y:</span>
+                  <span class="led-val is-0" id="txt_mux4_y">0</span>
+                </div>
+                <span class="badge-pill" id="badgeMux4ActiveRoute">Active: I0 Routed</span>
+              </div>
+
+              <div class="formula-display">
+                <span class="formula-tag">// 4:1 MULTIPLEXER EQUATION</span>
+                <div id="mux4FormulaText" style="font-family: var(--font-mono); font-size: 0.8rem;">
+                  Y = S1'S0'·I0 + S1'S0·I1 + S1S0'·I2 + S1S0·I3
+                </div>
+              </div>
+            </div>
+
+            <div class="tool-preview">
+              <!-- Live SVG 4:1 Multiplexer Schematic with Active Highlight -->
+              <div class="circuit-canvas-wrap">
+                <svg class="circuit-svg" viewBox="0 0 460 220" id="svg_mux4">
+                  <!-- Trapezoid MUX Symbol -->
+                  <polygon points="160,30 280,60 280,160 160,190" class="gate-body" stroke-width="2"/>
+                  <text x="220" y="110" class="gate-text" style="font-size: 14px;">4:1 MUX</text>
+
+                  <!-- Input Lines -->
+                  <line x1="40" y1="55" x2="160" y2="55" class="wire" id="mux4_w_i0"/>
+                  <text x="20" y="58" class="wire-label">I0</text>
+
+                  <line x1="40" y1="90" x2="160" y2="90" class="wire" id="mux4_w_i1"/>
+                  <text x="20" y="93" class="wire-label">I1</text>
+
+                  <line x1="40" y1="125" x2="160" y2="125" class="wire" id="mux4_w_i2"/>
+                  <text x="20" y="128" class="wire-label">I2</text>
+
+                  <line x1="40" y1="160" x2="160" y2="160" class="wire" id="mux4_w_i3"/>
+                  <text x="20" y="163" class="wire-label">I3</text>
+
+                  <!-- Select Lines from bottom -->
+                  <line x1="200" y1="210" x2="200" y2="180" class="wire" id="mux4_w_s1"/>
+                  <text x="195" y="215" class="wire-label" style="dominant-baseline: hanging;">S1</text>
+
+                  <line x1="240" y1="210" x2="240" y2="170" class="wire" id="mux4_w_s0"/>
+                  <text x="235" y="215" class="wire-label" style="dominant-baseline: hanging;">S0</text>
+
+                  <!-- Output Line -->
+                  <line x1="280" y1="110" x2="400" y2="110" class="wire" id="mux4_w_y"/>
+                  <text x="410" y="114" class="wire-label" style="fill: var(--accent-secondary);">Y</text>
+
+                  <!-- Dynamic Internal Routing Path overlay -->
+                  <path d="M 160 55 L 280 110" stroke="transparent" stroke-width="3" id="mux4_internal_path"/>
+                </svg>
+              </div>
+
+              <!-- 4:1 Mux Truth Table -->
+              <div class="table-wrapper">
+                <table class="truth-table" id="mux4TruthTable">
+                  <thead>
+                    <tr><th>S1</th><th>S0</th><th>Active Selected Input</th><th>Output (Y)</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr id="mux4_row_0"><td>0</td><td>0</td><td>I0</td><td id="mux4_td_y0">0</td></tr>
+                    <tr id="mux4_row_1"><td>0</td><td>1</td><td>I1</td><td id="mux4_td_y1">1</td></tr>
+                    <tr id="mux4_row_2"><td>1</td><td>0</td><td>I2</td><td id="mux4_td_y2">0</td></tr>
+                    <tr id="mux4_row_3"><td>1</td><td>1</td><td>I3</td><td id="mux4_td_y3">1</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2:1 Multiplexer View -->
+          <div id="mux2to1View" class="tool-layout" style="display: none;">
+            <div class="tool-controls">
+              <!-- Select Line: S0 ONLY -->
+              <div class="control-group">
+                <label class="control-label">Select Line</label>
+                <div class="bit-toggle-group">
+                  <div class="bit-toggle is-0" id="sw_mux2_s0" onclick="toggleBit('mux2_s0')">
+                    <span class="bit-label">S0:</span><span class="bit-val" id="val_mux2_s0">0</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Data Inputs: I0 and I1 ONLY -->
+              <div class="control-group">
+                <label class="control-label">Data Inputs (I0, I1)</label>
+                <div class="bit-toggle-group">
+                  <div class="bit-toggle is-0" id="sw_mux2_i0" onclick="toggleBit('mux2_i0')">
+                    <span class="bit-label">I0:</span><span class="bit-val" id="val_mux2_i0">0</span>
+                  </div>
+                  <div class="bit-toggle is-1" id="sw_mux2_i1" onclick="toggleBit('mux2_i1')">
+                    <span class="bit-label">I1:</span><span class="bit-val" id="val_mux2_i1">1</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="control-label"><span>SELECTED OUTPUT LED</span></div>
+              <div class="led-bank">
+                <div class="led-item">
+                  <div class="led-bulb led-0" id="led_mux2_y"></div>
+                  <span class="led-label">Output Y:</span>
+                  <span class="led-val is-0" id="txt_mux2_y">0</span>
+                </div>
+                <span class="badge-pill" id="badgeMux2ActiveRoute">Active: I0 Routed</span>
+              </div>
+
+              <div class="formula-display">
+                <span class="formula-tag">// 2:1 MULTIPLEXER EQUATION</span>
+                <div id="mux2FormulaText" style="font-family: var(--font-mono); font-size: 0.8rem;">
+                  Y = S0'·I0 + S0·I1
+                </div>
+              </div>
+            </div>
+
+            <div class="tool-preview">
+              <!-- Genuine 2:1 MUX SVG Diagram -->
+              <div class="circuit-canvas-wrap">
+                <svg class="circuit-svg" viewBox="0 0 460 200" id="svg_mux2">
+                  <!-- Proportional 2:1 MUX Trapezoid -->
+                  <polygon points="160,40 280,60 280,140 160,160" class="gate-body" stroke-width="2"/>
+                  <text x="220" y="100" class="gate-text" style="font-size: 14px;">2:1 MUX</text>
+
+                  <!-- 2 Input Lines -->
+                  <line x1="40" y1="70" x2="160" y2="70" class="wire" id="mux2_w_i0"/>
+                  <text x="20" y="73" class="wire-label">I0</text>
+
+                  <line x1="40" y1="130" x2="160" y2="130" class="wire" id="mux2_w_i1"/>
+                  <text x="20" y="133" class="wire-label">I1</text>
+
+                  <!-- 1 Select Line from bottom -->
+                  <line x1="220" y1="190" x2="220" y2="150" class="wire" id="mux2_w_s0"/>
+                  <text x="215" y="195" class="wire-label" style="dominant-baseline: hanging;">S0</text>
+
+                  <!-- Output Line -->
+                  <line x1="280" y1="100" x2="400" y2="100" class="wire" id="mux2_w_y"/>
+                  <text x="410" y="104" class="wire-label" style="fill: var(--accent-secondary);">Y</text>
+
+                  <!-- Dynamic Internal Routing Path overlay -->
+                  <path d="M 160 70 L 280 100" stroke="transparent" stroke-width="3" id="mux2_internal_path"/>
+                </svg>
+              </div>
+
+              <!-- Exactly 2-Row Truth Table -->
+              <div class="table-wrapper">
+                <table class="truth-table" id="mux2TruthTable">
+                  <thead>
+                    <tr><th>S0</th><th>Active Selected Input</th><th>Output (Y)</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr id="mux2_row_0"><td>0</td><td>I0</td><td id="mux2_td_y0">0</td></tr>
+                    <tr id="mux2_row_1"><td>1</td><td>I1</td><td id="mux2_td_y1">1</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.5 Demultiplexer (1:4) -->
+      <div class="terminal-window" id="modDemux">
+        <div class="terminal-header">
+          <div class="terminal-dots">
+            <span class="terminal-dot dot-red"></span>
+            <span class="terminal-dot dot-yellow"></span>
+            <span class="terminal-dot dot-green"></span>
+          </div>
+          <div class="terminal-title">
+            <span>demux_distributor.v</span> — 1:4 line demultiplexer
+          </div>
+          <div class="terminal-status">
+            <span class="terminal-status-dot"></span> READY
+          </div>
+        </div>
+        <div class="terminal-body">
+          <div class="tool-layout">
+            <div class="tool-controls">
+              <div class="control-group">
+                <label class="control-label">Data Input Din</label>
+                <div class="bit-toggle is-1" id="sw_demux_din" onclick="toggleBit('demux_din')">
+                  <span class="bit-label">Data Input (Din):</span>
+                  <span class="bit-val" id="val_demux_din">1</span>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label class="control-label">Select Lines (Target Output)</label>
+                <div class="bit-toggle-group">
+                  <div class="bit-toggle is-0" id="sw_demux_s1" onclick="toggleBit('demux_s1')">
+                    <span class="bit-label">S1:</span><span class="bit-val" id="val_demux_s1">0</span>
+                  </div>
+                  <div class="bit-toggle is-0" id="sw_demux_s0" onclick="toggleBit('demux_s0')">
+                    <span class="bit-label">S0:</span><span class="bit-val" id="val_demux_s0">0</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="control-label"><span>DISTRIBUTED OUTPUT LEDS</span></div>
+              <div class="led-bank">
+                <div class="led-item">
+                  <div class="led-bulb led-0" id="led_demux_y0"></div>
+                  <span class="led-label">Y0:</span><span class="led-val" id="txt_demux_y0">0</span>
+                </div>
+                <div class="led-item">
+                  <div class="led-bulb led-0" id="led_demux_y1"></div>
+                  <span class="led-label">Y1:</span><span class="led-val" id="txt_demux_y1">0</span>
+                </div>
+                <div class="led-item">
+                  <div class="led-bulb led-0" id="led_demux_y2"></div>
+                  <span class="led-label">Y2:</span><span class="led-val" id="txt_demux_y2">0</span>
+                </div>
+                <div class="led-item">
+                  <div class="led-bulb led-0" id="led_demux_y3"></div>
+                  <span class="led-label">Y3:</span><span class="led-val" id="txt_demux_y3">0</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="tool-preview">
+              <div class="circuit-canvas-wrap">
+                <svg class="circuit-svg" viewBox="0 0 460 220" id="svg_demux">
+                  <!-- Inverted Trapezoid DEMUX Symbol -->
+                  <polygon points="160,60 280,30 280,190 160,160" class="gate-body" stroke-width="2"/>
+                  <text x="220" y="110" class="gate-text" style="font-size: 14px;">1:4 DEMUX</text>
+
+                  <!-- Single Input Din -->
+                  <line x1="40" y1="110" x2="160" y2="110" class="wire" id="demux_w_din"/>
+                  <text x="10" y="114" class="wire-label">Din</text>
+
+                  <!-- Select lines from bottom -->
+                  <line x1="200" y1="210" x2="200" y2="170" class="wire" id="demux_w_s1"/>
+                  <text x="195" y="215" class="wire-label" style="dominant-baseline: hanging;">S1</text>
+                  <line x1="240" y1="210" x2="240" y2="180" class="wire" id="demux_w_s0"/>
+                  <text x="235" y="215" class="wire-label" style="dominant-baseline: hanging;">S0</text>
+
+                  <!-- 4 Output Lines -->
+                  <line x1="280" y1="55" x2="400" y2="55" class="wire" id="demux_w_y0"/>
+                  <text x="410" y="58" class="wire-label">Y0</text>
+                  <line x1="280" y1="90" x2="400" y2="90" class="wire" id="demux_w_y1"/>
+                  <text x="410" y="93" class="wire-label">Y1</text>
+                  <line x1="280" y1="125" x2="400" y2="125" class="wire" id="demux_w_y2"/>
+                  <text x="410" y="128" class="wire-label">Y2</text>
+                  <line x1="280" y1="160" x2="400" y2="160" class="wire" id="demux_w_y3"/>
+                  <text x="410" y="163" class="wire-label">Y3</text>
+                </svg>
+              </div>
+
+              <!-- DEMUX Truth table -->
+              <div class="table-wrapper">
+                <table class="truth-table" id="demuxTruthTable">
+                  <thead>
+                    <tr><th>Din</th><th>S1</th><th>S0</th><th>Y0</th><th>Y1</th><th>Y2</th><th>Y3</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr id="demux_row_0"><td>1</td><td>0</td><td>0</td><td class="val-1">1</td><td>0</td><td>0</td><td>0</td></tr>
+                    <tr id="demux_row_1"><td>1</td><td>0</td><td>1</td><td>0</td><td class="val-1">1</td><td>0</td><td>0</td></tr>
+                    <tr id="demux_row_2"><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td class="val-1">1</td><td>0</td></tr>
+                    <tr id="demux_row_3"><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td class="val-1">1</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.6 Priority Encoder & 2.7 Decoder (Combined Dual Module) -->
+      <div class="terminal-window" id="modEncoderDecoder">
+        <div class="terminal-header">
+          <div class="terminal-dots">
+            <span class="terminal-dot dot-red"></span>
+            <span class="terminal-dot dot-yellow"></span>
+            <span class="terminal-dot dot-green"></span>
+          </div>
+          <div class="terminal-title">
+            <span>codec_network.v</span> — priority encoder (4:2) & binary decoder (2:4)
+          </div>
+          <div class="terminal-status">
+            <span class="terminal-status-dot"></span> READY
+          </div>
+        </div>
+        <div class="terminal-tabs">
+          <button class="terminal-subtab active" onclick="switchCodecSubTab('encoder')">4:2 Priority Encoder</button>
+          <button class="terminal-subtab" onclick="switchCodecSubTab('decoder')">2:4 Binary Decoder</button>
+        </div>
+        <div class="terminal-body">
+          <!-- Encoder View -->
+          <div id="codecEncoderView" class="tool-layout">
+            <div class="tool-controls">
+              <div class="control-group">
+                <label class="control-label">Input Request Lines (D0 to D3)</label>
+                <div class="bit-toggle-group" style="flex-wrap: wrap;">
+                  <div class="bit-toggle is-0" id="sw_enc_d0" onclick="toggleBit('enc_d0')">
+                    <span class="bit-label">D0:</span><span class="bit-val" id="val_enc_d0">0</span>
+                  </div>
+                  <div class="bit-toggle is-0" id="sw_enc_d1" onclick="toggleBit('enc_d1')">
+                    <span class="bit-label">D1:</span><span class="bit-val" id="val_enc_d1">0</span>
+                  </div>
+                  <div class="bit-toggle is-1" id="sw_enc_d2" onclick="toggleBit('enc_d2')">
+                    <span class="bit-label">D2:</span><span class="bit-val" id="val_enc_d2">1</span>
+                  </div>
+                  <div class="bit-toggle is-0" id="sw_enc_d3" onclick="toggleBit('enc_d3')">
+                    <span class="bit-label">D3:</span><span class="bit-val" id="val_enc_d3">0</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="control-label"><span>ENCODED BINARY OUTPUT LEDS</span></div>
+              <div class="led-bank">
+                <div class="led-item">
+                  <div class="led-bulb led-1" id="led_enc_y1"></div>
+                  <span class="led-label">Y1 (MSB):</span><span class="led-val is-1" id="txt_enc_y1">1</span>
+                </div>
+                <div class="led-item">
+                  <div class="led-bulb led-0" id="led_enc_y0"></div>
+                  <span class="led-label">Y0 (LSB):</span><span class="led-val is-0" id="txt_enc_y0">0</span>
+                </div>
+                <div class="led-item">
+                  <div class="led-bulb led-1" id="led_enc_v"></div>
+                  <span class="led-label">Valid (V):</span><span class="led-val is-1" id="txt_enc_v">1</span>
+                </div>
+              </div>
+
+              <div class="formula-display">
+                <span class="formula-tag">// PRIORITY LOGIC (D3 HIGHEST PRIORITY)</span>
+                <div style="font-family: var(--font-mono); font-size: 0.8rem;">
+                  <div>Y1 = D3 + D2</div>
+                  <div>Y0 = D3 + D2'·D1</div>
+                  <div>V = D3 + D2 + D1 + D0</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tool-preview">
+              <div class="table-wrapper">
+                <table class="truth-table" id="encTruthTable">
+                  <thead>
+                    <tr><th>D3</th><th>D2</th><th>D1</th><th>D0</th><th>Y1</th><th>Y0</th><th>V</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr id="enc_row_none"><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="val-0">0</td></tr>
+                    <tr id="enc_row_0"><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td class="val-1">1</td></tr>
+                    <tr id="enc_row_1"><td>0</td><td>0</td><td>1</td><td>X</td><td>0</td><td class="val-1">1</td><td class="val-1">1</td></tr>
+                    <tr id="enc_row_2"><td>0</td><td>1</td><td>X</td><td>X</td><td class="val-1">1</td><td>0</td><td class="val-1">1</td></tr>
+                    <tr id="enc_row_3"><td>1</td><td>X</td><td>X</td><td>X</td><td class="val-1">1</td><td class="val-1">1</td><td class="val-1">1</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Decoder View -->
+          <div id="codecDecoderView" class="tool-layout" style="display: none;">
+            <div class="tool-controls">
+              <div class="control-group">
+                <label class="control-label">Binary Inputs & Enable</label>
+                <div class="bit-toggle-group">
+                  <div class="bit-toggle is-1" id="sw_dec_en" onclick="toggleBit('dec_en')">
+                    <span class="bit-label">Enable (E):</span><span class="bit-val" id="val_dec_en">1</span>
+                  </div>
+                  <div class="bit-toggle is-0" id="sw_dec_a" onclick="toggleBit('dec_a')">
+                    <span class="bit-label">A (MSB):</span><span class="bit-val" id="val_dec_a">0</span>
+                  </div>
+                  <div class="bit-toggle is-0" id="sw_dec_b" onclick="toggleBit('dec_b')">
+                    <span class="bit-label">B (LSB):</span><span class="bit-val" id="val_dec_b">0</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="control-label"><span>DECODED OUTPUT LEDS</span></div>
+              <div class="led-bank">
+                <div class="led-item">
+                  <div class="led-bulb led-0" id="led_dec_y0"></div>
+                  <span class="led-label">Y0:</span><span class="led-val" id="txt_dec_y0">0</span>
+                </div>
+                <div class="led-item">
+                  <div class="led-bulb led-0" id="led_dec_y1"></div>
+                  <span class="led-label">Y1:</span><span class="led-val" id="txt_dec_y1">0</span>
+                </div>
+                <div class="led-item">
+                  <div class="led-bulb led-0" id="led_dec_y2"></div>
+                  <span class="led-label">Y2:</span><span class="led-val" id="txt_dec_y2">0</span>
+                </div>
+                <div class="led-item">
+                  <div class="led-bulb led-0" id="led_dec_y3"></div>
+                  <span class="led-label">Y3:</span><span class="led-val" id="txt_dec_y3">0</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="tool-preview">
+              <div class="table-wrapper">
+                <table class="truth-table" id="decTruthTable">
+                  <thead>
+                    <tr><th>E</th><th>A</th><th>B</th><th>Y0</th><th>Y1</th><th>Y2</th><th>Y3</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr id="dec_row_dis"><td>0</td><td>X</td><td>X</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+                    <tr id="dec_row_0"><td>1</td><td>0</td><td>0</td><td class="val-1">1</td><td>0</td><td>0</td><td>0</td></tr>
+                    <tr id="dec_row_1"><td>1</td><td>0</td><td>1</td><td>0</td><td class="val-1">1</td><td>0</td><td>0</td></tr>
+                    <tr id="dec_row_2"><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td class="val-1">1</td><td>0</td></tr>
+                    <tr id="dec_row_3"><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td class="val-1">1</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.8 BCD Adder (with +6 Correction Logic) -->
+      <div class="terminal-window" id="modBCDAdder">
+        <div class="terminal-header">
+          <div class="terminal-dots">
+            <span class="terminal-dot dot-red"></span>
+            <span class="terminal-dot dot-yellow"></span>
+            <span class="terminal-dot dot-green"></span>
+          </div>
+          <div class="terminal-title">
+            <span>bcd_adder_unit.v</span> — decimal adder with +0110 correction logic
+          </div>
+          <div class="terminal-status">
+            <span class="terminal-status-dot"></span> READY
+          </div>
+        </div>
+        <div class="terminal-body">
+          <div class="tool-layout">
+            <div class="tool-controls">
+              <div class="control-group">
+                <label class="control-label" for="bcdAddA">
+                  BCD Digit A [0-9] <span class="hint" id="bcdAddABits">0101</span>
+                </label>
+                <input type="number" id="bcdAddA" class="input-field" value="7" min="0" max="9" onchange="runBCDAdder()">
+              </div>
+
+              <div class="control-group">
+                <label class="control-label" for="bcdAddB">
+                  BCD Digit B [0-9] <span class="hint" id="bcdAddBBits">0110</span>
+                </label>
+                <input type="number" id="bcdAddB" class="input-field" value="8" min="0" max="9" onchange="runBCDAdder()">
+              </div>
+
+              <div class="control-group">
+                <label class="control-label">Quick Presets</label>
+                <div class="presets-row">
+                  <button class="preset-btn" onclick="setBCDAdderPreset(3, 4)">3 + 4 = 7 (&le;9)</button>
+                  <button class="preset-btn" onclick="setBCDAdderPreset(7, 8)">7 + 8 = 15 (&gt;9)</button>
+                  <button class="preset-btn" onclick="setBCDAdderPreset(5, 5)">5 + 5 = 10 (&gt;9)</button>
+                  <button class="preset-btn" onclick="setBCDAdderPreset(9, 9)">9 + 9 = 18 (&gt;9)</button>
+                </div>
+              </div>
+
+              <div class="control-label"><span>FINAL BCD OUTPUT DIGITS</span></div>
+              <div class="nibbles-row" style="margin-top: 0.25rem;">
+                <div class="nibble-card" style="flex: 1;">
+                  <span style="font-size: 0.72rem; color: var(--text-muted);">TENS BCD</span>
+                  <span class="nibble-digit" id="bcdFinalTens">1</span>
+                  <span class="nibble-bits" id="bcdFinalTensBits">0001</span>
+                </div>
+                <div class="nibble-card" style="flex: 1;">
+                  <span style="font-size: 0.72rem; color: var(--text-muted);">UNITS BCD</span>
+                  <span class="nibble-digit" id="bcdFinalUnits">5</span>
+                  <span class="nibble-bits" id="bcdFinalUnitsBits">0101</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="tool-preview">
+              <div class="formula-display">
+                <span class="formula-tag">// CORRECTION LOGIC DECISION</span>
+                <div id="bcdCorrectionBadge" class="formula-pill" style="font-size: 0.95rem; color: var(--accent-amber); border-color: rgba(251, 191, 36, 0.4); background: var(--accent-amber-subtle);">
+                  Correction Applied: Raw Sum > 9 ⇒ Add 0110 (+6)
+                </div>
+              </div>
+
+              <!-- Step Breakdown Console -->
+              <div class="console-output">
+                <div class="console-header">
+                  <span class="console-tag">// TWO-STAGE ADDITION CASCADE</span>
+                </div>
+                <div class="console-body" id="bcdAdderConsole">
+                  <!-- Populated via script.js -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2 Reference Cards -->
+      <section class="ref-section">
+        <span class="section-tag">// MODULE THEORY REFERENCE</span>
+        <h3 style="font-size: 1.25rem;">Combinational Design &amp; Arithmetic Laws</h3>
+        <div class="ref-grid">
+          <div class="ref-card">
+            <span class="ref-card-title">Adder Propagation Laws</span>
+            <div class="ref-formula">S = A ⊕ B ⊕ Cin | Cout = AB + Cin(A ⊕ B)</div>
+            <p class="ref-card-desc">Full adders cascade to form Ripple Carry Adders. The generate term G = AB and propagate term P = A ⊕ B form the basis of Carry Lookahead Adders.</p>
+          </div>
+          <div class="ref-card">
+            <span class="ref-card-title">Multiplexer As Universal Logic</span>
+            <div class="ref-formula">Y = Σ (m_k · I_k)</div>
+            <p class="ref-card-desc">Any n-variable boolean function can be implemented using a 2^(n-1)-to-1 multiplexer without external logic gates by routing inputs to VCC or GND.</p>
+          </div>
+          <div class="ref-card">
+            <span class="ref-card-title">BCD Correction Rule</span>
+            <div class="ref-formula">Correction = K + S3·S2 + S3·S1</div>
+            <p class="ref-card-desc">When raw 4-bit addition yields a sum > 9 or generates an output carry K=1, adding binary 0110 (+6) skips the 6 invalid states, restoring valid decimal alignment.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ====================================================================
+         TAB 3: Sequential Digital Circuits: Flip-Flops & Counters
+         ==================================================================== -->
+    <div class="tab-pane" id="tab3">
+      <div class="tab-header-block" style="margin-bottom: 2rem;">
+        <span class="section-tag">// TAB 3 · SEQUENTIAL DIGITAL CIRCUITS: FLIP-FLOPS &amp; COUNTERS</span>
+        <h2 class="section-title">Sequential Flip-Flops &amp; Counters</h2>
+        <p class="section-desc">
+          State machines with interactive clock pulse triggering, 4 synchronized live tables (Truth, Characteristic, Excitation, and Formula), 
+          and 3-bit synchronous/asynchronous counter architectures with state sequence wave diagrams.
+        </p>
+        <div class="badge-pill">
+          <span class="pill-dot emerald"></span>
+          <span>Module 03 · 8 Sequential Architectures · Clock Pulsed State Updates</span>
+        </div>
+      </div>
+
+      <!-- 3.1 Universal Flip-Flop Workbench (SR, JK, D, T) -->
+      <div class="terminal-window" id="modFlipFlops">
+        <div class="terminal-header">
+          <div class="terminal-dots">
+            <span class="terminal-dot dot-red"></span>
+            <span class="terminal-dot dot-yellow"></span>
+            <span class="terminal-dot dot-green"></span>
+          </div>
+          <div class="terminal-title">
+            <span>flip_flop_core.v</span> — bistable multivibrator state engine
+          </div>
+          <div class="terminal-status">
+            <span class="terminal-status-dot"></span> READY
+          </div>
+        </div>
+        <div class="terminal-tabs" id="ffTabs">
+          <button class="terminal-subtab active" onclick="switchFlipFlop('JK')">JK Flip-Flop</button>
+          <button class="terminal-subtab" onclick="switchFlipFlop('SR')">SR Flip-Flop</button>
+          <button class="terminal-subtab" onclick="switchFlipFlop('D')">D Flip-Flop</button>
+          <button class="terminal-subtab" onclick="switchFlipFlop('T')">T Flip-Flop</button>
+        </div>
+        <div class="terminal-body">
+          <div class="tool-layout">
+            <div class="tool-controls">
+              <!-- Dynamic Inputs based on selected FF -->
+              <div class="control-group">
+                <label class="control-label" id="ffInputLabel">Flip-Flop Data Inputs</label>
+                <div class="bit-toggle-group" id="ffInputToggles">
+                  <!-- Injected via script.js -->
+                </div>
+              </div>
+
+              <!-- Clock Pulse Trigger & Controls -->
+              <div class="control-group">
+                <label class="control-label">Clock Pulse Trigger</label>
+                <div style="display: flex; gap: 0.5rem;">
+                  <button class="btn btn-primary clock-btn-pulse" style="flex: 1;" id="btnClockPulse" onclick="pulseClock()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <polyline points="3 16 9 16 9 8 15 8 15 16 21 16"/>
+                    </svg>
+                    Send Clock Pulse (↑)
+                  </button>
+                  <button class="btn btn-ghost" onclick="resetFlipFlop()">Reset Q=0</button>
+                </div>
+              </div>
+
+              <!-- Current State LEDs -->
+              <div class="control-label"><span>BISTABLE STATE OUTPUTS</span></div>
+              <div class="led-bank">
+                <div class="led-item">
+                  <div class="led-bulb led-0" id="led_ff_q"></div>
+                  <span class="led-label">State Q:</span>
+                  <span class="led-val is-0" id="txt_ff_q">0</span>
+                </div>
+                <div class="led-item">
+                  <div class="led-bulb led-1" id="led_ff_qbar"></div>
+                  <span class="led-label">Complement Q̅:</span>
+                  <span class="led-val is-1" id="txt_ff_qbar">1</span>
+                </div>
+                <span class="badge-pill" id="ffStateBadge">State: RESET (Q=0)</span>
+              </div>
+
+              <!-- Characteristic Equation Pill -->
+              <div class="formula-display">
+                <span class="formula-tag">// CHARACTERISTIC EQUATION</span>
+                <div id="ffCharEquationPill" class="formula-pill" style="font-size: 0.92rem;">
+                  Q(next) = J·Q' + K'·Q
+                </div>
+              </div>
+            </div>
+
+            <div class="tool-preview">
+              <!-- Live Flip-Flop Schematic SVG -->
+              <div class="circuit-canvas-wrap">
+                <svg class="circuit-svg" viewBox="0 0 460 210" id="svg_ff">
+                  <!-- Flip Flop Box -->
+                  <rect x="150" y="30" width="160" height="150" rx="6" class="gate-body" stroke-width="2"/>
+                  <text x="230" y="105" class="gate-text" id="svg_ff_name" style="font-size: 15px;">JK FLIP-FLOP</text>
+
+                  <!-- Input 1 wire (J or S or D or T) -->
+                  <line x1="40" y1="65" x2="150" y2="65" class="wire" id="ff_w_in1"/>
+                  <text x="160" y="70" class="wire-label" id="svg_ff_lbl1" style="fill: var(--text-primary); font-weight: 700;">J</text>
+
+                  <!-- Clock Wire with Triangle edge detector -->
+                  <line x1="40" y1="105" x2="150" y2="105" class="wire" id="ff_w_clk"/>
+                  <polygon points="150,97 162,105 150,113" class="gate-body"/>
+                  <text x="25" y="109" class="wire-label">CLK</text>
+
+                  <!-- Input 2 wire (K or R) -->
+                  <line x1="40" y1="145" x2="150" y2="145" class="wire" id="ff_w_in2"/>
+                  <text x="160" y="150" class="wire-label" id="svg_ff_lbl2" style="fill: var(--text-primary); font-weight: 700;">K</text>
+
+                  <!-- Output Q Wire -->
+                  <line x1="310" y1="65" x2="420" y2="65" class="wire" id="ff_w_q"/>
+                  <text x="295" y="70" class="wire-label" style="fill: var(--accent-secondary); font-weight: 700;">Q</text>
+
+                  <!-- Output Qbar Wire -->
+                  <line x1="310" y1="145" x2="420" y2="145" class="wire" id="ff_w_qbar"/>
+                  <text x="295" y="150" class="wire-label" style="fill: var(--accent-rose); font-weight: 700;">Q̅</text>
+                </svg>
+              </div>
+
+              <!-- 3 Live Synchronized Tables (Truth, Characteristic, Excitation) -->
+              <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem;">
+                <!-- Truth Table -->
+                <div class="table-wrapper" style="font-size: 0.72rem;">
+                  <div class="console-tag" style="padding: 0.3rem 0.5rem; background: var(--bg-subtle);">TRUTH TABLE</div>
+                  <table class="truth-table" id="ffTruthTable">
+                    <!-- Populated dynamically -->
+                  </table>
+                </div>
+
+                <!-- Characteristic Table -->
+                <div class="table-wrapper" style="font-size: 0.72rem;">
+                  <div class="console-tag" style="padding: 0.3rem 0.5rem; background: var(--bg-subtle);">CHARACTERISTIC</div>
+                  <table class="truth-table" id="ffCharTable">
+                    <!-- Populated dynamically -->
+                  </table>
+                </div>
+
+                <!-- Excitation Table -->
+                <div class="table-wrapper" style="font-size: 0.72rem;">
+                  <div class="console-tag" style="padding: 0.3rem 0.5rem; background: var(--bg-subtle);">EXCITATION</div>
+                  <table class="truth-table" id="ffExcitTable">
+                    <!-- Populated dynamically -->
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3.2 3-Bit Synchronous & Ripple Counters -->
+      <div class="terminal-window" id="modCounters">
+        <div class="terminal-header">
+          <div class="terminal-dots">
+            <span class="terminal-dot dot-red"></span>
+            <span class="terminal-dot dot-yellow"></span>
+            <span class="terminal-dot dot-green"></span>
+          </div>
+          <div class="terminal-title">
+            <span>counter_subsystem.v</span> — 3-bit binary & ripple counter architectures
+          </div>
+          <div class="terminal-status">
+            <span class="terminal-status-dot"></span> READY
+          </div>
+        </div>
+        <div class="terminal-tabs" id="counterTabs">
+          <button class="terminal-subtab active" onclick="switchCounterType('up')">3-Bit Up Counter</button>
+          <button class="terminal-subtab" onclick="switchCounterType('down')">3-Bit Down Counter</button>
+          <button class="terminal-subtab" onclick="switchCounterType('updown')">3-Bit Up/Down Counter</button>
+          <button class="terminal-subtab" onclick="switchCounterType('ripple')">3-Bit Ripple (Async) Counter</button>
+        </div>
+        <div class="terminal-body">
+          <div class="tool-layout">
+            <div class="tool-controls">
+              <!-- Counter Controls -->
+              <div class="control-group">
+                <label class="control-label">Clock Controls & Clock Generator</label>
+                <div style="display: flex; gap: 0.5rem;">
+                  <button class="btn btn-primary clock-btn-pulse" style="flex: 1;" id="btnClockPulseCounter" onclick="clockStepCounter()">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <polyline points="3 16 9 16 9 8 15 8 15 16 21 16"/>
+                    </svg>
+                    Pulse Clock (Step)
+                  </button>
+                  <button class="btn btn-ghost" onclick="resetCounter()">Reset (000)</button>
+                </div>
+              </div>
+
+              <!-- Auto-Clock Generator Switch -->
+              <div class="control-group">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <span class="control-label" style="margin-bottom: 0;">Auto-Clock Oscillator</span>
+                  <button class="btn btn-xs btn-ghost" id="btnAutoClock" onclick="toggleAutoClock()">START OSCILLATOR</button>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.75rem; margin-top: 0.35rem;">
+                  <input type="range" id="autoClockSpeed" min="300" max="2000" value="900" style="flex: 1;" onchange="updateClockSpeed()">
+                  <span id="txtClockFreq" style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-primary);">1.1 Hz</span>
+                </div>
+              </div>
+
+              <!-- Up/Down Mode Selector (visible when Up/Down selected) -->
+              <div class="control-group" id="updownControlGroup" style="display: none;">
+                <label class="control-label">Direction Mode (M)</label>
+                <div class="bit-toggle-group">
+                  <div class="bit-toggle is-1" id="sw_cnt_dir" onclick="toggleCounterDirection()">
+                    <span class="bit-label">Direction:</span>
+                    <span class="bit-val" id="val_cnt_dir" style="width: auto; padding: 0 0.4rem; font-size: 0.75rem;">UP (1)</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3-bit LED Indicator Output Bank & Readouts -->
+              <div class="control-label"><span>COUNTER REGISTER BITS (Q2, Q1, Q0)</span></div>
+              <div class="led-bank" style="justify-content: space-between;">
+                <div class="led-item">
+                  <div class="led-bulb led-0" id="led_cnt_q2"></div>
+                  <span class="led-label">Q2 (MSB):</span>
+                  <span class="led-val is-0" id="txt_cnt_q2">0</span>
+                </div>
+                <div class="led-item">
+                  <div class="led-bulb led-0" id="led_cnt_q1"></div>
+                  <span class="led-label">Q1:</span>
+                  <span class="led-val is-0" id="txt_cnt_q1">0</span>
+                </div>
+                <div class="led-item">
+                  <div class="led-bulb led-0" id="led_cnt_q0"></div>
+                  <span class="led-label">Q0 (LSB):</span>
+                  <span class="led-val is-0" id="txt_cnt_q0">0</span>
+                </div>
+                <div style="display: flex; gap: 0.4rem; align-items: center;">
+                  <div class="formula-pill" id="counterBinDisplay" style="font-size: 0.85rem; padding: 0.25rem 0.55rem; color: var(--accent-secondary);">
+                    Binary: 000
+                  </div>
+                  <div class="formula-pill" id="counterDecDisplay" style="font-size: 0.85rem; padding: 0.25rem 0.55rem;">
+                    Decimal: 0
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tool-preview">
+              <!-- State Sequence Strip (000 to 111) with Active Highlight -->
+              <div class="control-label">
+                <span>STATE TRANSITION SEQUENCE (MOD-8 RING)</span>
+                <span class="hint" id="counterTypeLabel">Modulo-8 Up Progression</span>
+              </div>
+              <div class="state-strip" id="counterStateStrip">
+                <div class="state-node active-state" id="st_0">000<span style="font-size: 8px;">(0)</span></div>
+                <span class="state-arrow">→</span>
+                <div class="state-node" id="st_1">001<span style="font-size: 8px;">(1)</span></div>
+                <span class="state-arrow">→</span>
+                <div class="state-node" id="st_2">010<span style="font-size: 8px;">(2)</span></div>
+                <span class="state-arrow">→</span>
+                <div class="state-node" id="st_3">011<span style="font-size: 8px;">(3)</span></div>
+                <span class="state-arrow">→</span>
+                <div class="state-node" id="st_4">100<span style="font-size: 8px;">(4)</span></div>
+                <span class="state-arrow">→</span>
+                <div class="state-node" id="st_5">101<span style="font-size: 8px;">(5)</span></div>
+                <span class="state-arrow">→</span>
+                <div class="state-node" id="st_6">110<span style="font-size: 8px;">(6)</span></div>
+                <span class="state-arrow">→</span>
+                <div class="state-node" id="st_7">111<span style="font-size: 8px;">(7)</span></div>
+              </div>
+
+              <!-- Dedicated Wiring Diagrams per Counter Type -->
+              <div class="circuit-canvas-wrap" style="flex-direction: column; gap: 0.5rem; padding: 0.75rem;">
+                <!-- 1. Synchronous Up Counter Diagram -->
+                <svg class="circuit-svg" viewBox="0 0 540 210" id="svg_counter_up" style="display: block;">
+                  <!-- Common CLK Bus line across bottom -->
+                  <line x1="20" y1="165" x2="440" y2="165" class="wire" id="sync_up_clk_bus" stroke-width="2.5"/>
+                  <text x="20" y="185" class="wire-label" style="fill: var(--accent-primary); font-weight: 600;">Common CLK Bus → all FFs (Synchronous)</text>
+                  <!-- Branches to each FF CLK -->
+                  <line x1="100" y1="165" x2="100" y2="130" class="wire" id="sync_up_clk_branch0"/>
+                  <line x1="260" y1="165" x2="260" y2="130" class="wire" id="sync_up_clk_branch1"/>
+                  <line x1="420" y1="165" x2="420" y2="130" class="wire" id="sync_up_clk_branch2"/>
+
+                  <!-- FF0 (LSB) -->
+                  <rect x="50" y="35" width="100" height="95" rx="4" class="gate-body"/>
+                  <text x="100" y="70" class="gate-text">FF 0 (LSB)</text>
+                  <line x1="20" y1="55" x2="50" y2="55" class="wire signal-1"/>
+                  <text x="25" y="48" class="wire-label" style="fill: var(--accent-secondary);">T0=1</text>
+                  <text x="135" y="55" class="wire-label">Q0</text>
+                  <text x="95" y="120" class="wire-label">CLK</text>
+
+                  <!-- FF0 Q0 to FF1 T1 -->
+                  <path d="M 150 55 L 180 55 L 180 55 L 210 55" class="wire" id="sync_up_w_q0_to_t1"/>
+                  <text x="165" y="47" class="wire-label">Q0</text>
+
+                  <!-- FF1 -->
+                  <rect x="210" y="35" width="100" height="95" rx="4" class="gate-body"/>
+                  <text x="260" y="70" class="gate-text">FF 1 (Q1)</text>
+                  <text x="220" y="55" class="wire-label">T1</text>
+                  <text x="295" y="55" class="wire-label">Q1</text>
+                  <text x="255" y="120" class="wire-label">CLK</text>
+
+                  <!-- AND Gate combining Q0 and Q1 to FF2 T2 -->
+                  <path d="M 330 45 L 345 45 C 355 45 362 52 362 60 C 362 68 355 75 345 75 L 330 75 Z" class="gate-body"/>
+                  <path d="M 180 55 L 180 20 L 320 20 L 320 50 L 330 50" class="wire" id="sync_up_w_and_in0"/>
+                  <path d="M 310 55 L 320 55 L 320 70 L 330 70" class="wire" id="sync_up_w_and_in1"/>
+                  <line x1="362" y1="60" x2="370" y2="60" class="wire" id="sync_up_w_and_out"/>
+
+                  <!-- FF2 (MSB) -->
+                  <rect x="370" y="35" width="100" height="95" rx="4" class="gate-body"/>
+                  <text x="420" y="70" class="gate-text">FF 2 (MSB)</text>
+                  <text x="380" y="60" class="wire-label">T2</text>
+                  <text x="455" y="55" class="wire-label">Q2</text>
+                  <text x="415" y="120" class="wire-label">CLK</text>
+
+                  <!-- Outputs to Top/Right -->
+                  <path d="M 150 55 L 150 20 L 150 10 L 170 10" class="wire" id="sync_up_w_q0"/>
+                  <path d="M 310 55 L 310 20 L 310 10 L 330 10" class="wire" id="sync_up_w_q1"/>
+                  <line x1="470" y1="55" x2="520" y2="55" class="wire" id="sync_up_w_q2"/>
+                  <text x="525" y="58" class="wire-label" style="fill: var(--accent-secondary); font-weight:700;">Q2</text>
+                </svg>
+
+                <!-- 2. Synchronous Down Counter Diagram -->
+                <svg class="circuit-svg" viewBox="0 0 540 210" id="svg_counter_down" style="display: none;">
+                  <!-- Common CLK Bus line across bottom -->
+                  <line x1="20" y1="165" x2="440" y2="165" class="wire" id="sync_down_clk_bus" stroke-width="2.5"/>
+                  <text x="20" y="185" class="wire-label" style="fill: var(--accent-primary); font-weight: 600;">Common CLK Bus → all FFs (Synchronous)</text>
+                  <!-- Branches to each FF CLK -->
+                  <line x1="100" y1="165" x2="100" y2="130" class="wire" id="sync_down_clk_branch0"/>
+                  <line x1="260" y1="165" x2="260" y2="130" class="wire" id="sync_down_clk_branch1"/>
+                  <line x1="420" y1="165" x2="420" y2="130" class="wire" id="sync_down_clk_branch2"/>
+
+                  <!-- FF0 (LSB) -->
+                  <rect x="50" y="35" width="100" height="95" rx="4" class="gate-body"/>
+                  <text x="100" y="70" class="gate-text">FF 0 (LSB)</text>
+                  <line x1="20" y1="55" x2="50" y2="55" class="wire signal-1"/>
+                  <text x="25" y="48" class="wire-label" style="fill: var(--accent-secondary);">T0=1</text>
+                  <text x="135" y="55" class="wire-label">Q0</text>
+                  <text x="135" y="95" class="wire-label" style="fill: var(--accent-rose);">Q̅0</text>
+                  <text x="95" y="120" class="wire-label">CLK</text>
+
+                  <!-- Down Counter: Q0bar to FF1 T1 -->
+                  <path d="M 150 95 L 180 95 L 180 55 L 210 55" class="wire" id="sync_down_w_q0bar_to_t1"/>
+                  <text x="165" y="87" class="wire-label" style="fill: var(--accent-rose);">Q̅0</text>
+
+                  <!-- FF1 -->
+                  <rect x="210" y="35" width="100" height="95" rx="4" class="gate-body"/>
+                  <text x="260" y="70" class="gate-text">FF 1 (Q1)</text>
+                  <text x="220" y="55" class="wire-label">T1</text>
+                  <text x="295" y="55" class="wire-label">Q1</text>
+                  <text x="295" y="95" class="wire-label" style="fill: var(--accent-rose);">Q̅1</text>
+                  <text x="255" y="120" class="wire-label">CLK</text>
+
+                  <!-- AND Gate combining Q0bar and Q1bar to FF2 T2 -->
+                  <path d="M 330 45 L 345 45 C 355 45 362 52 362 60 C 362 68 355 75 345 75 L 330 75 Z" class="gate-body"/>
+                  <path d="M 180 95 L 180 145 L 320 145 L 320 50 L 330 50" class="wire" id="sync_down_w_and_in0"/>
+                  <path d="M 310 95 L 320 95 L 320 70 L 330 70" class="wire" id="sync_down_w_and_in1"/>
+                  <line x1="362" y1="60" x2="370" y2="60" class="wire" id="sync_down_w_and_out"/>
+
+                  <!-- FF2 (MSB) -->
+                  <rect x="370" y="35" width="100" height="95" rx="4" class="gate-body"/>
+                  <text x="420" y="70" class="gate-text">FF 2 (MSB)</text>
+                  <text x="380" y="60" class="wire-label">T2</text>
+                  <text x="455" y="55" class="wire-label">Q2</text>
+                  <text x="415" y="120" class="wire-label">CLK</text>
+
+                  <!-- Outputs -->
+                  <line x1="150" y1="55" x2="170" y2="55" class="wire" id="sync_down_w_q0"/>
+                  <line x1="310" y1="55" x2="330" y2="55" class="wire" id="sync_down_w_q1"/>
+                  <line x1="470" y1="55" x2="520" y2="55" class="wire" id="sync_down_w_q2"/>
+                  <text x="525" y="58" class="wire-label" style="fill: var(--accent-secondary); font-weight:700;">Q2</text>
+                </svg>
+
+                <!-- 3. Synchronous Up/Down Counter Diagram -->
+                <svg class="circuit-svg" viewBox="0 0 540 210" id="svg_counter_updown" style="display: none;">
+                  <!-- Common CLK Bus line across bottom -->
+                  <line x1="20" y1="165" x2="440" y2="165" class="wire" id="sync_updown_clk_bus" stroke-width="2.5"/>
+                  <text x="20" y="185" class="wire-label" style="fill: var(--accent-primary); font-weight: 600;">Common CLK Bus → all FFs (Synchronous)</text>
+                  <line x1="100" y1="165" x2="100" y2="130" class="wire" id="sync_updown_clk_branch0"/>
+                  <line x1="260" y1="165" x2="260" y2="130" class="wire" id="sync_updown_clk_branch1"/>
+                  <line x1="420" y1="165" x2="420" y2="130" class="wire" id="sync_updown_clk_branch2"/>
+
+                  <!-- Direction Steering Rail (Mode M) -->
+                  <line x1="20" y1="20" x2="480" y2="20" class="wire" id="sync_updown_w_mode" stroke-width="2.5"/>
+                  <text x="20" y="12" class="wire-label" id="lbl_mode_rail" style="fill: var(--accent-amber); font-weight: 600;">Direction Control Rail: M (1=UP, 0=DOWN)</text>
+
+                  <!-- FF0 (LSB) -->
+                  <rect x="50" y="35" width="100" height="95" rx="4" class="gate-body"/>
+                  <text x="100" y="70" class="gate-text">FF 0 (LSB)</text>
+                  <text x="135" y="55" class="wire-label">Q0</text>
+                  <text x="135" y="95" class="wire-label" style="fill: var(--accent-rose);">Q̅0</text>
+                  <text x="95" y="120" class="wire-label">CLK</text>
+
+                  <!-- Steering Network Box 1 -->
+                  <rect x="165" y="45" width="30" height="40" rx="3" class="gate-body" stroke-dasharray="2 2"/>
+                  <text x="180" y="65" class="gate-text" style="font-size: 8px;">MUX</text>
+
+                  <!-- FF1 -->
+                  <rect x="210" y="35" width="100" height="95" rx="4" class="gate-body"/>
+                  <text x="260" y="70" class="gate-text">FF 1 (Q1)</text>
+                  <text x="220" y="65" class="wire-label">T1</text>
+                  <text x="295" y="55" class="wire-label">Q1</text>
+                  <text x="295" y="95" class="wire-label" style="fill: var(--accent-rose);">Q̅1</text>
+                  <text x="255" y="120" class="wire-label">CLK</text>
+
+                  <!-- Steering Network Box 2 -->
+                  <rect x="325" y="45" width="30" height="40" rx="3" class="gate-body" stroke-dasharray="2 2"/>
+                  <text x="340" y="65" class="gate-text" style="font-size: 8px;">MUX</text>
+
+                  <!-- FF2 (MSB) -->
+                  <rect x="370" y="35" width="100" height="95" rx="4" class="gate-body"/>
+                  <text x="420" y="70" class="gate-text">FF 2 (MSB)</text>
+                  <text x="380" y="65" class="wire-label">T2</text>
+                  <text x="455" y="55" class="wire-label">Q2</text>
+                  <text x="415" y="120" class="wire-label">CLK</text>
+
+                  <!-- Outputs -->
+                  <line x1="150" y1="55" x2="165" y2="55" class="wire" id="sync_updown_w_q0"/>
+                  <line x1="310" y1="55" x2="325" y2="55" class="wire" id="sync_updown_w_q1"/>
+                  <line x1="470" y1="55" x2="520" y2="55" class="wire" id="sync_updown_w_q2"/>
+                  <text x="525" y="58" class="wire-label" style="fill: var(--accent-secondary); font-weight:700;">Q2</text>
+                </svg>
+
+                <!-- 4. Asynchronous Ripple Counter Diagram -->
+                <svg class="circuit-svg" viewBox="0 0 540 210" id="svg_counter_ripple" style="display: none;">
+                  <!-- External clock feeding ONLY FF0 -->
+                  <line x1="15" y1="85" x2="50" y2="85" class="wire" id="ripple_clk_in" stroke-width="2.5"/>
+                  <text x="15" y="75" class="wire-label" style="fill: var(--accent-primary); font-weight: 700;">CLK In (Only FF0)</text>
+
+                  <!-- FF0 (LSB) -->
+                  <rect x="50" y="35" width="100" height="95" rx="4" class="gate-body"/>
+                  <text x="100" y="70" class="gate-text">FF 0 (LSB)</text>
+                  <line x1="20" y1="50" x2="50" y2="50" class="wire signal-1"/>
+                  <text x="25" y="44" class="wire-label" style="fill: var(--accent-secondary);">T0=1</text>
+                  <text x="135" y="55" class="wire-label">Q0</text>
+                  <text x="60" y="90" class="wire-label">CLK</text>
+
+                  <!-- Ripple Connection: Q0 output routes directly into FF1 CLK -->
+                  <path d="M 150 55 L 180 55 L 180 85 L 210 85" class="wire" id="ripple_w_q0_clk1" stroke-width="2.5"/>
+                  <text x="160" y="70" class="wire-label" style="fill: var(--accent-amber); font-weight: 600;">Q0 → CLK1</text>
+
+                  <!-- FF1 -->
+                  <rect x="210" y="35" width="100" height="95" rx="4" class="gate-body"/>
+                  <text x="260" y="70" class="gate-text">FF 1 (Q1)</text>
+                  <line x1="180" y1="50" x2="210" y2="50" class="wire signal-1"/>
+                  <text x="190" y="44" class="wire-label" style="fill: var(--accent-secondary);">T1=1</text>
+                  <text x="295" y="55" class="wire-label">Q1</text>
+                  <text x="220" y="90" class="wire-label">CLK</text>
+
+                  <!-- Ripple Connection: Q1 output routes directly into FF2 CLK -->
+                  <path d="M 310 55 L 340 55 L 340 85 L 370 85" class="wire" id="ripple_w_q1_clk2" stroke-width="2.5"/>
+                  <text x="320" y="70" class="wire-label" style="fill: var(--accent-amber); font-weight: 600;">Q1 → CLK2</text>
+
+                  <!-- FF2 (MSB) -->
+                  <rect x="370" y="35" width="100" height="95" rx="4" class="gate-body"/>
+                  <text x="420" y="70" class="gate-text">FF 2 (MSB)</text>
+                  <line x1="340" y1="50" x2="370" y2="50" class="wire signal-1"/>
+                  <text x="350" y="44" class="wire-label" style="fill: var(--accent-secondary);">T2=1</text>
+                  <text x="455" y="55" class="wire-label">Q2</text>
+                  <text x="380" y="90" class="wire-label">CLK</text>
+
+                  <!-- Direct Output Wires -->
+                  <path d="M 150 55 L 150 20 L 170 20" class="wire" id="ripple_w_q0"/>
+                  <path d="M 310 55 L 310 20 L 330 20" class="wire" id="ripple_w_q1"/>
+                  <line x1="470" y1="55" x2="520" y2="55" class="wire" id="ripple_w_q2"/>
+                  <text x="525" y="58" class="wire-label" style="fill: var(--accent-secondary); font-weight: 700;">Q2</text>
+                </svg>
+
+                <!-- One-line caption under diagram stating the type clearly -->
+                <div id="counterDiagramCaption" style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-secondary); text-align: center; width: 100%; padding: 0.35rem 0.5rem; background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: var(--radius-xs);">
+                  Synchronous Up Counter — all flip-flops share one common clock bus; all stages transition simultaneously.
+                </div>
+              </div>
+
+              <!-- State Table -->
+              <div class="table-wrapper">
+                <table class="truth-table" id="counterTransitionTable">
+                  <thead>
+                    <tr><th>Present State (Decimal)</th><th>Q2</th><th>Q1</th><th>Q0</th><th>Next State (Decimal)</th></tr>
+                  </thead>
+                  <tbody id="counterTableBody">
+                    <!-- Populated via script.js -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3 Reference Cards -->
+      <section class="ref-section">
+        <span class="section-tag">// MODULE THEORY REFERENCE</span>
+        <h3 style="font-size: 1.25rem;">Sequential Systems &amp; Multivibrator Dynamics</h3>
+        <div class="ref-grid">
+          <div class="ref-card">
+            <span class="ref-card-title">Characteristic Equations</span>
+            <div class="ref-formula">JK: Q+ = JQ' + K'Q | D: Q+ = D | T: Q+ = T ⊕ Q</div>
+            <p class="ref-card-desc">Defines the next state Q+ as a function of the current state Q and current inputs, eliminating timing races when clocked synchronously.</p>
+          </div>
+          <div class="ref-card">
+            <span class="ref-card-title">Synchronous vs Asynchronous</span>
+            <div class="ref-formula">Propagation Delay: T_total = N · t_pd (Ripple)</div>
+            <p class="ref-card-desc">In ripple counters, each flip-flop is clocked by the preceding stage's output, causing cumulative propagation delay and potential glitch states at high clock frequencies.</p>
+          </div>
+          <div class="ref-card">
+            <span class="ref-card-title">Modulus &amp; Frequency Division</span>
+            <div class="ref-formula">MOD = 2^n | f_out = f_in / 2^n</div>
+            <p class="ref-card-desc">An n-bit binary counter has 2^n discrete states. Each successive flip-flop divides the clock frequency by 2, generating symmetric square waves.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- ========================================================================
+       4. Footer
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span>{ LogiCir Lab }</span> · Interactive Digital Electronics Simulator &amp; Educational Workbench
+      </div>
+      <div>
+        <a href="#topNavbar" class="back-to-top">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script logic -->
+  <script src="script.js"></script>
+</body>
+</html>
