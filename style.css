@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DigiCir Lab — Complete Design System & Component Styles
+   DigiCir Lab  Complete Design System & Component Styles
    Digital Electronics & Microprocessors Laboratory (DEAM)
    ========================================================================== */
 
@@ -20,13 +20,13 @@
   --text-muted: #71717a;
   --text-dim: #52525b;
 
-  --accent-primary: #8b7cf6;        /* violet — primary UI accent */
+  --accent-primary: #8b7cf6;        /* violet  primary UI accent */
   --accent-primary-subtle: rgba(139, 124, 246, 0.12);
-  --accent-secondary: #22c55e;      /* emerald — used ONLY for logic-1 / active / success */
+  --accent-secondary: #22c55e;      /* emerald  used ONLY for logic-1 / active / success */
   --accent-secondary-subtle: rgba(34, 197, 94, 0.12);
-  --accent-rose: #ef4444;           /* red — used ONLY for logic-0 / inactive / error */
+  --accent-rose: #ef4444;           /* red  used ONLY for logic-0 / inactive / error */
   --accent-rose-subtle: rgba(239, 68, 68, 0.12);
-  --accent-amber: #fbbf24;          /* amber — used for carry/borrow/warning highlights */
+  --accent-amber: #fbbf24;          /* amber  used for carry/borrow/warning highlights */
   --accent-amber-subtle: rgba(251, 191, 36, 0.12);
   --accent-cyan: #06b6d4;
   --accent-cyan-subtle: rgba(6, 182, 212, 0.12);
@@ -1467,4 +1467,17 @@ code, kbd, samp, pre {
   .bit-toggle-group {
     flex-wrap: wrap;
   }
+}
+
+/* ==========================================================================
+   Units 4, 5, 6 Supplementary Styles (8086, Pentium, Interrupts)
+   ========================================================================== */
+.active-segment-btn {
+  border-color: var(--accent-primary) !important;
+  background: var(--accent-primary-subtle) !important;
+  color: var(--accent-primary) !important;
+}
+
+.memory-map-container {
+  background: linear-gradient(90deg, rgba(139, 124, 246, 0.08) 0%, rgba(34, 197, 94, 0.05) 100%);
 }

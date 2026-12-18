@@ -1,5 +1,5 @@
 /**
- * DigiCir Lab — Core Simulation & Logic Engine
+ * DigiCir Lab  Core Simulation & Logic Engine
  * Digital Electronics & Microprocessors Laboratory (DEAM)
  * Plain JavaScript (Vanilla ES6+)
  */
@@ -13,6 +13,9 @@ document.addEventListener('DOMContentLoaded', () => {
   initTab1Modules();
   initTab2Modules();
   initTab3Modules();
+  initTab4Modules();
+  initTab5Modules();
+  initTab6Modules();
 });
 
 function initNavigation() {
@@ -74,7 +77,7 @@ function initNavigation() {
 }
 
 // ============================================================================
-// PART 1: TAB 1 — NUMBER SYSTEMS, DIGITAL CODES & BOOLEAN LOGIC
+// PART 1: TAB 1  NUMBER SYSTEMS, DIGITAL CODES & BOOLEAN LOGIC
 // ============================================================================
 
 function initTab1Modules() {
@@ -138,7 +141,7 @@ function runNumberConversion() {
     for (let i = 0; i < len; i++) {
       const char = inputStr[len - 1 - i];
       const digitVal = parseInt(char, sourceBase);
-      expansionTerms.push(`(${digitVal} × ${sourceBase}<sup>${i}</sup>)`);
+      expansionTerms.push(`(${digitVal}  ${sourceBase}<sup>${i}</sup>)`);
     }
     stepsHtml += `<div class="console-row"><span class="console-key">Positional Sum:</span><span class="console-val">${expansionTerms.reverse().join(' + ')} = ${decimalVal}</span></div>`;
   }
@@ -148,19 +151,19 @@ function runNumberConversion() {
   let tempDec = decimalVal;
   let divSteps = [];
   if (tempDec === 0) {
-    divSteps.push('0 ÷ 2 = 0 remainder 0');
+    divSteps.push('0  2 = 0 remainder 0');
   } else {
     while (tempDec > 0) {
       const rem = tempDec % 2;
       const quot = Math.floor(tempDec / 2);
-      divSteps.push(`${tempDec} ÷ 2 = ${quot} remainder <b style="color:var(--accent-secondary);">${rem}</b>`);
+      divSteps.push(`${tempDec}  2 = ${quot} remainder <b style="color:var(--accent-secondary);">${rem}</b>`);
       tempDec = quot;
     }
   }
   divSteps.forEach(step => {
     stepsHtml += `<div class="console-row"><span class="console-key">Divide:</span><span class="console-val">${step}</span></div>`;
   });
-  stepsHtml += `<div class="console-row"><span class="console-key">Read Remainders (Bottom-Up):</span><span class="console-val highlight">${binStr}₂</span></div>`;
+  stepsHtml += `<div class="console-row"><span class="console-key">Read Remainders (Bottom-Up):</span><span class="console-val highlight">${binStr}</span></div>`;
 
   // Step 3: Octal & Hex Grouping Method
   stepsHtml += `<div class="console-row"><span class="console-key">// STEP 3:</span><span class="console-val">Binary Nibble & Triad Grouping</span></div>`;
@@ -168,15 +171,15 @@ function runNumberConversion() {
   let padBinHex = binStr;
   while (padBinHex.length % 4 !== 0) padBinHex = '0' + padBinHex;
   const hexNibbles = padBinHex.match(/.{1,4}/g) || [];
-  const hexStepStr = hexNibbles.map(nib => `${nib}₂ (${parseInt(nib, 2).toString(16).toUpperCase()})`).join(' · ');
-  stepsHtml += `<div class="console-row"><span class="console-key">Hex 4-Bit Groups:</span><span class="console-val">${hexStepStr} ⇒ ${hexStr}₁₆</span></div>`;
+  const hexStepStr = hexNibbles.map(nib => `${nib} (${parseInt(nib, 2).toString(16).toUpperCase()})`).join('  ');
+  stepsHtml += `<div class="console-row"><span class="console-key">Hex 4-Bit Groups:</span><span class="console-val">${hexStepStr}  ${hexStr}</span></div>`;
 
   // Octal triads (groups of 3)
   let padBinOct = binStr;
   while (padBinOct.length % 3 !== 0) padBinOct = '0' + padBinOct;
   const octTriads = padBinOct.match(/.{1,3}/g) || [];
-  const octStepStr = octTriads.map(tri => `${tri}₂ (${parseInt(tri, 2).toString(8)})`).join(' · ');
-  stepsHtml += `<div class="console-row"><span class="console-key">Octal 3-Bit Groups:</span><span class="console-val">${octStepStr} ⇒ ${octStr}₈</span></div>`;
+  const octStepStr = octTriads.map(tri => `${tri} (${parseInt(tri, 2).toString(8)})`).join('  ');
+  stepsHtml += `<div class="console-row"><span class="console-key">Octal 3-Bit Groups:</span><span class="console-val">${octStepStr}  ${octStr}</span></div>`;
 
   consoleElem.innerHTML = stepsHtml;
 }
@@ -225,7 +228,7 @@ function runBCDConversion() {
     consoleHtml += `
       <div class="console-row">
         <span class="console-key">Digit ${d}:</span>
-        <span class="console-val">${d} × 10<sup>${digits.length - 1 - idx}</sup> → 8421 BCD: <b style="color:var(--accent-secondary);">${bcd4}</b></span>
+        <span class="console-val">${d}  10<sup>${digits.length - 1 - idx}</sup>  8421 BCD: <b style="color:var(--accent-secondary);">${bcd4}</b></span>
       </div>
     `;
   });
@@ -300,7 +303,7 @@ function runExcess3Conversion() {
       consoleHtml += `
         <div class="console-row">
           <span class="console-key">Digit ${d}:</span>
-          <span class="console-val">BCD: ${bcd} + 0011₂ (3) = <b style="color:var(--accent-secondary);">${xs3Bits}</b> (XS-3)</span>
+          <span class="console-val">BCD: ${bcd} + 0011 (3) = <b style="color:var(--accent-secondary);">${xs3Bits}</b> (XS-3)</span>
         </div>
       `;
     });
@@ -335,7 +338,7 @@ function runExcess3Conversion() {
       consoleHtml += `
         <div class="console-row">
           <span class="console-key">Nibble ${nib}:</span>
-          <span class="console-val">${nib}₂ (${val}) - 0011₂ (3) = <b style="color:var(--accent-secondary);">${decDigit}</b></span>
+          <span class="console-val">${nib} (${val}) - 0011 (3) = <b style="color:var(--accent-secondary);">${decDigit}</b></span>
         </div>
       `;
     }
@@ -390,7 +393,7 @@ function runGrayConversion() {
       consoleHtml += `
         <div class="console-row">
           <span class="console-key">Bit G[${i}]:</span>
-          <span class="console-val">B[${i-1}] ⊕ B[${i}] = ${bPrev} ⊕ ${bCurr} = <b style="color:var(--accent-secondary);">${gBit}</b></span>
+          <span class="console-val">B[${i-1}]  B[${i}] = ${bPrev}  ${bCurr} = <b style="color:var(--accent-secondary);">${gBit}</b></span>
         </div>
       `;
     }
@@ -421,7 +424,7 @@ function runGrayConversion() {
       consoleHtml += `
         <div class="console-row">
           <span class="console-key">Bit B[${i}]:</span>
-          <span class="console-val">B[${i-1}] ⊕ G[${i}] = ${bPrev} ⊕ ${gCurr} = <b style="color:var(--accent-primary);">${bBit}</b></span>
+          <span class="console-val">B[${i-1}]  G[${i}] = ${bPrev}  ${gCurr} = <b style="color:var(--accent-primary);">${bBit}</b></span>
         </div>
       `;
     }
@@ -603,12 +606,12 @@ function computeSopPosExpressions() {
   }
 
   // Minterm notation
-  document.getElementById('sopMintermNotation').textContent = `F = Σm(${minterms.join(', ')})`;
+  document.getElementById('sopMintermNotation').textContent = `F = m(${minterms.join(', ')})`;
   document.getElementById('sopExpandedExpr').textContent = sopTerms.length > 0 ? `F = ${sopTerms.join(' + ')}` : 'F = 0';
 
   // Maxterm notation
-  document.getElementById('posMaxtermNotation').textContent = `F = ΠM(${maxterms.join(', ')})`;
-  document.getElementById('posExpandedExpr').textContent = posTerms.length > 0 ? `F = ${posTerms.join(' · ')}` : 'F = 1';
+  document.getElementById('posMaxtermNotation').textContent = `F = M(${maxterms.join(', ')})`;
+  document.getElementById('posExpandedExpr').textContent = posTerms.length > 0 ? `F = ${posTerms.join('  ')}` : 'F = 1';
 
   // Metrics console
   const consoleElem = document.getElementById('sopMetricsConsole');
@@ -616,7 +619,7 @@ function computeSopPosExpressions() {
     <div class="console-row"><span class="console-key">Total Rows:</span><span class="console-val">${rowCount}</span></div>
     <div class="console-row"><span class="console-key">Minterms Count (|1|):</span><span class="console-val logic-1">${minterms.length}</span></div>
     <div class="console-row"><span class="console-key">Maxterms Count (|0|):</span><span class="console-val logic-0">${maxterms.length}</span></div>
-    <div class="console-row"><span class="console-key">Duality:</span><span class="console-val">Σm + ΠM = 2<sup>${currentSopVarCount}</sup></span></div>
+    <div class="console-row"><span class="console-key">Duality:</span><span class="console-val">m + M = 2<sup>${currentSopVarCount}</sup></span></div>
   `;
 }
 
@@ -811,7 +814,7 @@ function solveAndRenderKMapGroups(numRows, numCols) {
   const totalCells = 1 << kmapVarCount;
   if (ones.length === totalCells) {
     exprPill.textContent = 'F = 1';
-    groupsConsole.innerHTML = '<div class="console-row"><span class="console-val logic-1">All cells active ⇒ Tautology (1).</span></div>';
+    groupsConsole.innerHTML = '<div class="console-row"><span class="console-val logic-1">All cells active  Tautology (1).</span></div>';
     return;
   }
 
@@ -842,7 +845,7 @@ function solveAndRenderKMapGroups(numRows, numCols) {
             Group ${idx + 1} (Size ${grp.minterms.length})
           </span>
         </span>
-        <span class="console-val highlight">m(${grp.minterms.join(',')}) ⇒ <b>${term}</b></span>
+        <span class="console-val highlight">m(${grp.minterms.join(',')})  <b>${term}</b></span>
       </div>
     `;
   });
@@ -1067,7 +1070,7 @@ function getGroupAlgebraicTerm(minterms, varCount) {
 }
 
 // ============================================================================
-// PART 2: TAB 2 — COMBINATIONAL DIGITAL CIRCUITS
+// PART 2: TAB 2  COMBINATIONAL DIGITAL CIRCUITS
 // ============================================================================
 
 // State holder for all combinational inputs
@@ -1580,13 +1583,13 @@ function runBCDAdder() {
     tensDigit = 1;
     unitsDigit = (rawSum + 6) % 16;
     finalBitsUnits = unitsDigit.toString(2).padStart(4, '0');
-    document.getElementById('bcdCorrectionBadge').textContent = `Correction Triggered: Raw Sum (${rawSum}) > 9 ⇒ Add 0110 (+6)`;
+    document.getElementById('bcdCorrectionBadge').textContent = `Correction Triggered: Raw Sum (${rawSum}) > 9  Add 0110 (+6)`;
     document.getElementById('bcdCorrectionBadge').style.color = 'var(--accent-amber)';
   } else {
     tensDigit = 0;
     unitsDigit = rawSum;
     finalBitsUnits = unitsDigit.toString(2).padStart(4, '0');
-    document.getElementById('bcdCorrectionBadge').textContent = `No Correction: Raw Sum (${rawSum}) ≤ 9`;
+    document.getElementById('bcdCorrectionBadge').textContent = `No Correction: Raw Sum (${rawSum})  9`;
     document.getElementById('bcdCorrectionBadge').style.color = 'var(--accent-secondary)';
   }
 
@@ -1598,11 +1601,11 @@ function runBCDAdder() {
   // Console cascade breakdown
   const consoleElem = document.getElementById('bcdAdderConsole');
   consoleElem.innerHTML = `
-    <div class="console-row"><span class="console-key">Stage 1: Raw Add</span><span class="console-val">${aBits}₂ (${a}) + ${bBits}₂ (${b}) = <b class="highlight">${rawBits}₂ (${rawSum})</b></span></div>
-    <div class="console-row"><span class="console-key">Logic Check:</span><span class="console-val">Sum > 9: <b>${isCorrectionNeeded ? 'TRUE' : 'FALSE'}</b> (K + S3·S2 + S3·S1)</span></div>
+    <div class="console-row"><span class="console-key">Stage 1: Raw Add</span><span class="console-val">${aBits} (${a}) + ${bBits} (${b}) = <b class="highlight">${rawBits} (${rawSum})</b></span></div>
+    <div class="console-row"><span class="console-key">Logic Check:</span><span class="console-val">Sum > 9: <b>${isCorrectionNeeded ? 'TRUE' : 'FALSE'}</b> (K + S3S2 + S3S1)</span></div>
     ${isCorrectionNeeded ? `
-      <div class="console-row"><span class="console-key">Stage 2: +6 Correction</span><span class="console-val">${rawBits.slice(1)}₂ + 0110₂ = <b style="color:var(--accent-secondary);">${finalBitsUnits}₂ (${unitsDigit})</b></span></div>
-      <div class="console-row"><span class="console-key">Carry Propagated:</span><span class="console-val carry">Cout = 1 ⇒ Tens BCD = 0001₂</span></div>
+      <div class="console-row"><span class="console-key">Stage 2: +6 Correction</span><span class="console-val">${rawBits.slice(1)} + 0110 = <b style="color:var(--accent-secondary);">${finalBitsUnits} (${unitsDigit})</b></span></div>
+      <div class="console-row"><span class="console-key">Carry Propagated:</span><span class="console-val carry">Cout = 1  Tens BCD = 0001</span></div>
     ` : `
       <div class="console-row"><span class="console-key">Stage 2: Pass Through</span><span class="console-val" style="color:var(--accent-secondary);">Valid BCD maintained without adjustment</span></div>
     `}
@@ -1621,7 +1624,7 @@ function syncBitToggle(key, val) {
 }
 
 // ============================================================================
-// PART 3: TAB 3 — SEQUENTIAL DIGITAL CIRCUITS: FLIP-FLOPS & COUNTERS
+// PART 3: TAB 3  SEQUENTIAL DIGITAL CIRCUITS: FLIP-FLOPS & COUNTERS
 // ============================================================================
 
 // Current Flip-Flop State
@@ -1808,10 +1811,10 @@ function updateFlipFlopDisplay() {
 
   // Characteristic equation pill
   const pill = document.getElementById('ffCharEquationPill');
-  if (currentFFType === 'JK') pill.textContent = "Q(next) = J·Q' + K'·Q";
-  else if (currentFFType === 'SR') pill.textContent = "Q(next) = S + R'·Q (SR=0)";
+  if (currentFFType === 'JK') pill.textContent = "Q(next) = JQ' + K'Q";
+  else if (currentFFType === 'SR') pill.textContent = "Q(next) = S + R'Q (SR=0)";
   else if (currentFFType === 'D') pill.textContent = "Q(next) = D";
-  else if (currentFFType === 'T') pill.textContent = "Q(next) = T ⊕ Q";
+  else if (currentFFType === 'T') pill.textContent = "Q(next) = T  Q";
 
   // Synchronize 3 Tables (Truth, Characteristic, Excitation)
   renderFFTables();
@@ -1834,7 +1837,7 @@ function renderFFTables() {
         <tr class="${in1===0 && in2===0 ? 'active-row' : ''}"><td>0</td><td>0</td><td>Hold (No Change)</td></tr>
         <tr class="${in1===0 && in2===1 ? 'active-row' : ''}"><td>0</td><td>1</td><td class="val-0">Reset (0)</td></tr>
         <tr class="${in1===1 && in2===0 ? 'active-row' : ''}"><td>1</td><td>0</td><td class="val-1">Set (1)</td></tr>
-        <tr class="${in1===1 && in2===1 ? 'active-row' : ''}"><td>1</td><td>1</td><td class="val-amber">Toggle (Q̅)</td></tr>
+        <tr class="${in1===1 && in2===1 ? 'active-row' : ''}"><td>1</td><td>1</td><td class="val-amber">Toggle (Q)</td></tr>
       </tbody>
     `;
 
@@ -1911,8 +1914,8 @@ function renderFFTables() {
     truthElem.innerHTML = `
       <thead><tr><th>D</th><th>CLK</th><th>Q(next)</th></tr></thead>
       <tbody>
-        <tr class="${in1===0 ? 'active-row' : ''}"><td>0</td><td>↑</td><td class="val-0">0</td></tr>
-        <tr class="${in1===1 ? 'active-row' : ''}"><td>1</td><td>↑</td><td class="val-1">1</td></tr>
+        <tr class="${in1===0 ? 'active-row' : ''}"><td>0</td><td></td><td class="val-0">0</td></tr>
+        <tr class="${in1===1 ? 'active-row' : ''}"><td>1</td><td></td><td class="val-1">1</td></tr>
       </tbody>
     `;
 
@@ -1941,8 +1944,8 @@ function renderFFTables() {
     truthElem.innerHTML = `
       <thead><tr><th>T</th><th>CLK</th><th>Action</th></tr></thead>
       <tbody>
-        <tr class="${in1===0 ? 'active-row' : ''}"><td>0</td><td>↑</td><td>No Change (Hold)</td></tr>
-        <tr class="${in1===1 ? 'active-row' : ''}"><td>1</td><td>↑</td><td class="val-amber">Toggle (Q̅)</td></tr>
+        <tr class="${in1===0 ? 'active-row' : ''}"><td>0</td><td></td><td>No Change (Hold)</td></tr>
+        <tr class="${in1===1 ? 'active-row' : ''}"><td>1</td><td></td><td class="val-amber">Toggle (Q)</td></tr>
       </tbody>
     `;
 
@@ -2002,19 +2005,19 @@ function switchCounterType(type) {
   if (type === 'updown') {
     if (updownCtrl) updownCtrl.style.display = 'flex';
     if (typeLabel) typeLabel.textContent = `Modulo-8 Up/Down Progression (Current: ${counterDir === 1 ? 'UP' : 'DOWN'})`;
-    if (caption) caption.textContent = 'Synchronous Up/Down Counter — common clock bus with direction mode M steering counting progression.';
+    if (caption) caption.textContent = 'Synchronous Up/Down Counter  common clock bus with direction mode M steering counting progression.';
   } else if (type === 'down') {
     if (updownCtrl) updownCtrl.style.display = 'none';
-    if (typeLabel) typeLabel.textContent = 'Modulo-8 Synchronous Down Progression (111 → 000)';
-    if (caption) caption.textContent = 'Synchronous Down Counter — common clock bus with inverted outputs (Q̅) steering decrement sequence.';
+    if (typeLabel) typeLabel.textContent = 'Modulo-8 Synchronous Down Progression (111  000)';
+    if (caption) caption.textContent = 'Synchronous Down Counter  common clock bus with inverted outputs (Q) steering decrement sequence.';
   } else if (type === 'ripple') {
     if (updownCtrl) updownCtrl.style.display = 'none';
     if (typeLabel) typeLabel.textContent = 'Modulo-8 Asynchronous (Ripple) Counter (T-FF Cascade)';
-    if (caption) caption.textContent = 'Asynchronous (Ripple) Counter — clock pulses enter only FF0; subsequent flip-flops are clocked by preceding stage outputs.';
+    if (caption) caption.textContent = 'Asynchronous (Ripple) Counter  clock pulses enter only FF0; subsequent flip-flops are clocked by preceding stage outputs.';
   } else {
     if (updownCtrl) updownCtrl.style.display = 'none';
-    if (typeLabel) typeLabel.textContent = 'Modulo-8 Synchronous Up Progression (000 → 111)';
-    if (caption) caption.textContent = 'Synchronous Up Counter — all flip-flops share one common clock bus; all stages transition simultaneously.';
+    if (typeLabel) typeLabel.textContent = 'Modulo-8 Synchronous Up Progression (000  111)';
+    if (caption) caption.textContent = 'Synchronous Up Counter  all flip-flops share one common clock bus; all stages transition simultaneously.';
   }
 
   counterVal = 0;
@@ -2199,11 +2202,11 @@ function renderCounterTable() {
 
     html += `
       <tr class="${isActive ? 'active-row' : ''}">
-        <td>State ${pres} (${pres.toString(2).padStart(3, '0')}₂)</td>
+        <td>State ${pres} (${pres.toString(2).padStart(3, '0')})</td>
         <td class="${pq2 === 1 ? 'val-1' : 'val-0'}">${pq2}</td>
         <td class="${pq1 === 1 ? 'val-1' : 'val-0'}">${pq1}</td>
         <td class="${pq0 === 1 ? 'val-1' : 'val-0'}">${pq0}</td>
-        <td>State ${next} (${next.toString(2).padStart(3, '0')}₂)</td>
+        <td>State ${next} (${next.toString(2).padStart(3, '0')})</td>
       </tr>
     `;
   }
@@ -2218,3 +2221,705 @@ window.addEventListener('resize', () => {
     renderKMapGrid();
   }
 });
+
+
+
+// ============================================================================
+// PART 4: TAB 4  8086 MICROPROCESSOR
+// ============================================================================
+
+let selectedSegmentReg = 'CS';
+
+function initTab4Modules() {
+  selectSegmentReg('CS');
+  calcPhysicalAddress();
+}
+
+function selectSegmentReg(reg) {
+  selectedSegmentReg = reg;
+
+  const regConfig = {
+    'CS': { ptr: 'IP', name: 'Code Segment', desc: 'CS pairs with Instruction Pointer (IP) to fetch instructions.' },
+    'DS': { ptr: 'BX', name: 'Data Segment', desc: 'DS pairs with base register BX (or SI, DI) for memory operands.' },
+    'SS': { ptr: 'SP', name: 'Stack Segment', desc: 'SS pairs with Stack Pointer (SP) for stack pushes & pops.' },
+    'ES': { ptr: 'DI', name: 'Extra Segment', desc: 'ES pairs with Destination Index (DI) for string destination.' }
+  };
+
+  const cfg = regConfig[reg] || regConfig['CS'];
+
+  // Update button highlights
+  ['cs', 'ds', 'ss', 'es'].forEach(r => {
+    const btn = document.getElementById(`btn_reg_${r}`);
+    if (btn) btn.classList.toggle('active-segment-btn', r.toUpperCase() === reg);
+  });
+
+  // Update label texts
+  const lblSeg = document.getElementById('lbl_seg_input');
+  if (lblSeg) lblSeg.textContent = `Segment Register (${reg}) [16-bit Hex]`;
+
+  const lblOff = document.getElementById('lbl_offset_input');
+  if (lblOff) lblOff.textContent = `Offset Pointer (${cfg.ptr}) [16-bit Hex]`;
+
+  const consoleTag = document.getElementById('physConsoleTag');
+  if (consoleTag) consoleTag.textContent = `// PHYSICAL ADDRESS CALCULATION (${reg}:${cfg.ptr})`;
+
+  calcPhysicalAddress();
+}
+
+function setAddressPreset(reg, segHex, offHex) {
+  const inSeg = document.getElementById('in_seg_val');
+  const inOff = document.getElementById('in_offset_val');
+  if (inSeg) inSeg.value = segHex;
+  if (inOff) inOff.value = offHex;
+  selectSegmentReg(reg);
+}
+
+function calcPhysicalAddress() {
+  const inSeg = document.getElementById('in_seg_val');
+  const inOff = document.getElementById('in_offset_val');
+  const errSeg = document.getElementById('err_seg_val');
+  const errOff = document.getElementById('err_offset_val');
+  const consoleElem = document.getElementById('physStepsConsole');
+  const badgeElem = document.getElementById('badgePhysValid');
+
+  if (!inSeg || !inOff || !consoleElem) return;
+
+  const segStr = (inSeg.value || '').trim();
+  const offStr = (inOff.value || '').trim();
+
+  // Validate inputs (1-4 hex digits)
+  const hexPattern = /^[0-9A-Fa-f]{1,4}$/;
+  const isSegValid = hexPattern.test(segStr);
+  const isOffValid = hexPattern.test(offStr);
+
+  if (errSeg) errSeg.style.display = isSegValid ? 'none' : 'block';
+  if (errOff) errOff.style.display = isOffValid ? 'none' : 'block';
+
+  if (!isSegValid || !isOffValid) {
+    if (badgeElem) {
+      badgeElem.textContent = 'INVALID HEX INPUT';
+      badgeElem.style.color = 'var(--accent-rose)';
+      badgeElem.style.borderColor = 'var(--accent-rose)';
+    }
+    consoleElem.innerHTML = `
+      <div class="console-row">
+        <span class="console-val logic-0">Error: Please enter 1 to 4 valid hexadecimal characters (09, AF) for both Segment and Offset.</span>
+      </div>
+    `;
+    return;
+  }
+
+  const segVal = parseInt(segStr, 16);
+  const offVal = parseInt(offStr, 16);
+
+  // Physical Address Calculation: Segment * 16 (shift left 4 bits) + Offset
+  const shiftedSeg = (segVal << 4) >>> 0;
+  const rawPhysAddr = (shiftedSeg + offVal) >>> 0;
+  const isWraparound = rawPhysAddr > 0xFFFFF;
+  const finalPhysAddr = (rawPhysAddr & 0xFFFFF) >>> 0;
+
+  const segPad = segVal.toString(16).toUpperCase().padStart(4, '0');
+  const offPad = offVal.toString(16).toUpperCase().padStart(4, '0');
+  const shiftedHex = shiftedSeg.toString(16).toUpperCase().padStart(5, '0');
+  const rawHex = rawPhysAddr.toString(16).toUpperCase().padStart(5, '0');
+  const finalHex = finalPhysAddr.toString(16).toUpperCase().padStart(5, '0');
+
+  // Binary representation of the 20-bit address grouped in 4-bit nibbles
+  const bin20 = finalPhysAddr.toString(2).padStart(20, '0');
+  const binNibbles = bin20.match(/.{1,4}/g).join(' ');
+
+  // 64 KB Segment limits
+  const segBaseHex = shiftedHex;
+  const segLimitHex = ((shiftedSeg + 0xFFFF) & 0xFFFFF).toString(16).toUpperCase().padStart(5, '0');
+
+  // Update badge
+  if (badgeElem) {
+    badgeElem.textContent = `PA = ${finalHex}H`;
+    badgeElem.style.color = 'var(--accent-secondary)';
+    badgeElem.style.borderColor = 'var(--accent-secondary)';
+  }
+
+  // Populate calculation console
+  let consoleHtml = `
+    <div class="console-row"><span class="console-key">// STEP 1: Segment Base Left-Shift (x 10H)</span><span class="console-val highlight">${segPad}H  10H = ${shiftedHex}H</span></div>
+    <div class="console-row"><span class="console-key">Binary Segment Base:</span><span class="console-val">${segVal.toString(2).padStart(16, '0')}0000 (20 bits)</span></div>
+    <div class="console-row"><span class="console-key">// STEP 2: Add 16-Bit Offset</span><span class="console-val highlight">${shiftedHex}H + ${offPad}H</span></div>
+    <div class="console-row"><span class="console-key">Binary Offset:</span><span class="console-val">${offVal.toString(2).padStart(16, '0')}</span></div>
+    <div class="console-row"><span class="console-key">// STEP 3: 20-Bit Physical Address Result</span><span class="console-val logic-1 font-bold" style="font-size:1.05rem;">${finalHex}H (${finalPhysAddr.toLocaleString()} decimal)</span></div>
+    <div class="console-row"><span class="console-key">Nibble Binary (A19A0):</span><span class="console-val font-mono" style="color:var(--accent-secondary);">${binNibbles}</span></div>
+  `;
+
+  if (isWraparound) {
+    consoleHtml += `
+      <div class="console-row" style="background: rgba(244, 63, 94, 0.1); padding: 0.35rem 0.5rem; border-radius: 4px; margin-top: 0.35rem;">
+        <span class="console-key" style="color:var(--accent-rose);">// 20-BIT WRAPAROUND NOTE:</span>
+        <span class="console-val" style="color:var(--accent-rose);">Sum is ${rawHex}H (> 1 MB). Because the 8086 has only 20 address pins (A0A19), the 21st carry bit is discarded, wrapping address to <strong>${finalHex}H</strong>.</span>
+      </div>
+    `;
+  }
+
+  consoleHtml += `
+    <div class="console-row" style="margin-top:0.25rem;"><span class="console-key">64 KB Segment Span:</span><span class="console-val">${segBaseHex}H  ${segLimitHex}H</span></div>
+  `;
+
+  consoleElem.innerHTML = consoleHtml;
+
+  // Update Visual 1 MB Memory Bar
+  // 1 MB = 1048576 bytes
+  const segStartPercent = Math.min(100, Math.max(0, (shiftedSeg / 1048576) * 100));
+  // 64 KB in 1 MB is exactly 64 / 1024 = 6.25%
+  const segWidthPercent = (65536 / 1048576) * 100;
+  const markerPercent = Math.min(99.5, Math.max(0, (finalPhysAddr / 1048576) * 100));
+
+  const memSegWindow = document.getElementById('memSegWindow');
+  const memPhysMarker = document.getElementById('memPhysMarker');
+  const memMarkerPin = document.getElementById('memMarkerPin');
+  const txtMemSpan = document.getElementById('txtMemSpan');
+  const memWindowLabel = document.getElementById('memWindowLabel');
+
+  if (memSegWindow) {
+    memSegWindow.style.left = `${segStartPercent}%`;
+    memSegWindow.style.width = `${segWidthPercent}%`;
+  }
+
+  if (memPhysMarker) {
+    memPhysMarker.style.left = `${markerPercent}%`;
+  }
+
+  if (memMarkerPin) {
+    memMarkerPin.textContent = ` ${finalHex}H`;
+  }
+
+  if (txtMemSpan) {
+    txtMemSpan.textContent = `Segment Base: ${segBaseHex}H`;
+  }
+
+  if (memWindowLabel) {
+    memWindowLabel.textContent = `64 KB Window: ${segBaseHex}H  ${segLimitHex}H`;
+  }
+}
+
+
+// ============================================================================
+// PART 5: TAB 5  PENTIUM ARCHITECTURE
+// ============================================================================
+
+let pipeCycle = 0;
+let autoPipeInterval = null;
+let autoPipeSpeed = 900;
+
+const pipeInstructionsList = [
+  { id: 'I1', asm: 'MOV AX, BX', color: 'var(--accent-primary)' },
+  { id: 'I2', asm: 'ADD AX, CX', color: 'var(--accent-secondary)' },
+  { id: 'I3', asm: 'SUB DX, AX', color: 'var(--accent-amber)' },
+  { id: 'I4', asm: 'AND BX, CX', color: 'var(--accent-cyan)' },
+  { id: 'I5', asm: 'MOV [SI], AX', color: '#c4b5fd' }
+];
+
+const pipeStageNames = ['IF', 'ID', 'EX', 'MEM', 'WB'];
+
+function initTab5Modules() {
+  resetPipeline();
+}
+
+function pulsePipelineClock() {
+  pipeCycle++;
+  const btn = document.getElementById('btnClockPulsePipeline');
+  if (btn) {
+    btn.style.transform = 'scale(0.96)';
+    setTimeout(() => { btn.style.transform = 'scale(1)'; }, 100);
+  }
+
+  // Stop auto clock if all instructions finished (cycle >= 9)
+  if (pipeCycle >= 9 && autoPipeInterval) {
+    toggleAutoPipeline();
+  }
+
+  updatePipelineDisplay();
+}
+
+function resetPipeline() {
+  if (autoPipeInterval) {
+    toggleAutoPipeline();
+  }
+  pipeCycle = 0;
+  updatePipelineDisplay();
+}
+
+function toggleAutoPipeline() {
+  const btn = document.getElementById('btnAutoPipeline');
+  if (autoPipeInterval) {
+    clearInterval(autoPipeInterval);
+    autoPipeInterval = null;
+    if (btn) {
+      btn.innerHTML = ' Start Auto';
+      btn.classList.remove('btn-primary');
+      btn.classList.add('btn-ghost');
+    }
+  } else {
+    if (pipeCycle >= 9) {
+      pipeCycle = 0; // restart if already done
+    }
+    autoPipeInterval = setInterval(pulsePipelineClock, autoPipeSpeed);
+    if (btn) {
+      btn.innerHTML = ' Stop Auto';
+      btn.classList.remove('btn-ghost');
+      btn.classList.add('btn-primary');
+    }
+  }
+}
+
+function updatePipeSpeed() {
+  const slider = document.getElementById('pipeSpeedSlider');
+  const label = document.getElementById('pipeSpeedLabel');
+  if (slider && label) {
+    autoPipeSpeed = parseInt(slider.value, 10);
+    label.textContent = `${(autoPipeSpeed / 1000).toFixed(1)}s`;
+    if (autoPipeInterval) {
+      clearInterval(autoPipeInterval);
+      autoPipeInterval = setInterval(pulsePipelineClock, autoPipeSpeed);
+    }
+  }
+}
+
+function updatePipelineDisplay() {
+  const txtCycle = document.getElementById('txt_pipe_cycle');
+  if (txtCycle) txtCycle.textContent = pipeCycle.toString();
+
+  // Determine stage of each instruction:
+  // For instruction i (0..4), it enters pipeline at cycle (i + 1)
+  // Stage index s = pipeCycle - (i + 1)
+  let activeCount = 0;
+  let completedCount = 0;
+
+  // Track instruction occupying each stage s (0..4)
+  const stageOccupant = new Array(5).fill(null);
+
+  pipeInstructionsList.forEach((inst, i) => {
+    const stageIdx = pipeCycle - (i + 1);
+    if (stageIdx >= 0 && stageIdx < 5) {
+      activeCount++;
+      stageOccupant[stageIdx] = inst;
+    } else if (stageIdx >= 5) {
+      completedCount++;
+    }
+  });
+
+  // 1. Update 5 Pipeline Stage Nodes
+  for (let s = 0; s < 5; s++) {
+    const node = document.getElementById(`pipe_st_${s}`);
+    const lbl = document.getElementById(`pipe_lbl_${s}`);
+    const occ = stageOccupant[s];
+
+    if (node) {
+      node.classList.toggle('active-state', !!occ);
+    }
+    if (lbl) {
+      if (occ) {
+        lbl.textContent = `${occ.id}: ${occ.asm}`;
+        lbl.style.color = '#fff';
+      } else {
+        lbl.textContent = 'Idle';
+        lbl.style.color = 'var(--text-muted)';
+      }
+    }
+  }
+
+  // 2. Update Instructions Active Badge
+  const badgeThroughput = document.getElementById('badgePipeThroughput');
+  if (badgeThroughput) {
+    badgeThroughput.textContent = `Active in Pipe: ${activeCount} / 5  Done: ${completedCount}`;
+  }
+
+  // 3. Render Instruction Tokens Row
+  const tokenRow = document.getElementById('instTokenRow');
+  if (tokenRow) {
+    let tokensHtml = '';
+    pipeInstructionsList.forEach((inst, i) => {
+      const stageIdx = pipeCycle - (i + 1);
+      let statusText = 'Queued';
+      let borderStyle = 'var(--border-hairline)';
+      let bgStyle = 'var(--bg-subtle)';
+      let textCol = 'var(--text-muted)';
+
+      if (stageIdx >= 5) {
+        statusText = ' Done (WB)';
+        borderStyle = '#22c55e';
+        bgStyle = 'rgba(34, 197, 94, 0.15)';
+        textCol = '#22c55e';
+      } else if (stageIdx >= 0 && stageIdx < 5) {
+        statusText = `In ${pipeStageNames[stageIdx]}`;
+        borderStyle = 'var(--accent-primary)';
+        bgStyle = 'rgba(139, 124, 246, 0.15)';
+        textCol = '#fff';
+      }
+
+      tokensHtml += `
+        <div style="background: ${bgStyle}; border: 1px solid ${borderStyle}; border-radius: var(--radius-sm); padding: 0.4rem 0.5rem; text-align: center; transition: all 0.2s;">
+          <div style="font-family: var(--font-mono); font-weight: 700; font-size: 0.8rem; color: ${textCol};">${inst.id}</div>
+          <div style="font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${inst.asm}</div>
+          <div style="font-size: 0.68rem; font-weight: 600; color: ${textCol}; margin-top: 0.15rem;">${statusText}</div>
+        </div>
+      `;
+    });
+    tokenRow.innerHTML = tokensHtml;
+  }
+
+  // 4. Update Dynamic Timing Table (Rows: I1..I5, Columns: C1..C9)
+  const tableHead = document.getElementById('pipeTableHeadRow');
+  if (tableHead) {
+    let headHtml = '<th style="text-align: left; min-width: 110px;">Instruction</th>';
+    for (let c = 1; c <= 9; c++) {
+      const isCurCol = (c === pipeCycle);
+      headHtml += `<th style="${isCurCol ? 'background: rgba(139, 124, 246, 0.25); color: #fff; font-weight: 700; border-bottom: 2px solid var(--accent-primary);' : ''}">C${c}</th>`;
+    }
+    tableHead.innerHTML = headHtml;
+  }
+
+  const tableBody = document.getElementById('pipeTableBody');
+  if (tableBody) {
+    let bodyHtml = '';
+    pipeInstructionsList.forEach((inst, i) => {
+      bodyHtml += `<tr><td style="text-align: left; font-family: var(--font-mono); font-weight: 600; font-size: 0.75rem;">${inst.id}: ${inst.asm}</td>`;
+      for (let c = 1; c <= 9; c++) {
+        const stageAtC = c - (i + 1);
+        const isCurrentActive = (c === pipeCycle);
+        if (c <= pipeCycle && stageAtC >= 0 && stageAtC < 5) {
+          const stName = pipeStageNames[stageAtC];
+          const isNow = (c === pipeCycle);
+          bodyHtml += `<td style="font-family: var(--font-mono); font-weight: 700; ${isNow ? 'background: rgba(139, 124, 246, 0.35); color: #fff; border: 1px solid var(--accent-primary);' : 'color: var(--accent-secondary);'}">${stName}</td>`;
+        } else if (c <= pipeCycle && stageAtC >= 5) {
+          bodyHtml += `<td style="color: #22c55e; font-size: 0.7rem;"></td>`;
+        } else {
+          bodyHtml += `<td style="color: var(--text-muted); opacity: 0.35;"></td>`;
+        }
+      }
+      bodyHtml += '</tr>';
+    });
+    tableBody.innerHTML = bodyHtml;
+  }
+
+  // 5. Performance Comparison Box
+  const txtSeq = document.getElementById('txtSeqCycles');
+  const txtPipe = document.getElementById('txtPipeCycles');
+  const txtSpeedup = document.getElementById('txtPipeSpeedup');
+
+  // Without pipelining: 5 cycles per completed instruction; for all 5 instructions = 25 cycles.
+  const seqEquiv = Math.min(25, completedCount * 5);
+  if (txtSeq) txtSeq.textContent = `${seqEquiv} cycles (5  ${completedCount} completed)`;
+  if (txtPipe) txtPipe.textContent = `${pipeCycle} cycles`;
+
+  if (txtSpeedup) {
+    if (pipeCycle === 0) {
+      txtSpeedup.textContent = 'Speedup: Advance clock to measure efficiency.';
+    } else if (completedCount === 5) {
+      txtSpeedup.innerHTML = `<strong>Result:</strong> 25 cycles (unpipelined)  9 cycles (pipelined) = <span style="color:#22c55e; font-weight:700;">2.78 Speedup</span>! All 5 instructions finished.`;
+    } else {
+      const curRatio = pipeCycle > 0 ? (Math.max(1, seqEquiv) / pipeCycle).toFixed(2) : '1.00';
+      txtSpeedup.textContent = `Current Throughput: ${activeCount} instructions in flight (${curRatio} instantaneous efficiency).`;
+    }
+  }
+
+  // 6. Console Event Log
+  const consoleElem = document.getElementById('pipelineConsoleBody');
+  const badgeStatus = document.getElementById('badgePipeStatus');
+
+  if (badgeStatus) {
+    if (pipeCycle === 0) {
+      badgeStatus.textContent = 'CYCLE 0  READY';
+      badgeStatus.style.color = 'var(--text-muted)';
+    } else if (pipeCycle <= 9) {
+      badgeStatus.textContent = `CLOCK CYCLE ${pipeCycle} / 9`;
+      badgeStatus.style.color = 'var(--accent-secondary)';
+    } else {
+      badgeStatus.textContent = `CYCLE ${pipeCycle}  COMPLETE`;
+      badgeStatus.style.color = '#22c55e';
+    }
+  }
+
+  if (consoleElem) {
+    if (pipeCycle === 0) {
+      consoleElem.innerHTML = `<div class="console-row"><span class="console-val">Clock idle at cycle 0. Click "Pulse Clock (Step)" or "Start Auto" to begin instruction execution.</span></div>`;
+    } else {
+      let rows = '';
+      for (let s = 4; s >= 0; s--) {
+        const occ = stageOccupant[s];
+        rows += `
+          <div class="console-row">
+            <span class="console-key">Stage ${s + 1} [${pipeStageNames[s]}]:</span>
+            <span class="console-val ${occ ? 'logic-1' : ''}">${occ ? `${occ.id} (${occ.asm})` : 'Bubble / Idle'}</span>
+          </div>
+        `;
+      }
+      if (pipeCycle === 5) {
+        rows += `<div class="console-row" style="margin-top: 0.25rem;"><span class="console-key logic-1">Milestone:</span><span class="console-val logic-1">Pipeline fully filled! 5 instructions active across all 5 stages.</span></div>`;
+      } else if (pipeCycle === 9) {
+        rows += `<div class="console-row" style="margin-top: 0.25rem;"><span class="console-key" style="color:#22c55e;">Completed:</span><span class="console-val" style="color:#22c55e; font-weight:700;">All 5 instructions committed (k + n - 1 = 5 + 5 - 1 = 9 cycles)!</span></div>`;
+      }
+      consoleElem.innerHTML = rows;
+    }
+  }
+}
+
+
+// ============================================================================
+// PART 6: TAB 6  INTERRUPTS & PIT
+// ============================================================================
+
+let isrIntNum = 33; // Default 21H / 33
+let isrStageIndex = 0; // 0 to 8 (9 stages total)
+let autoIsrInterval = null;
+
+const isr9Stages = [
+  { num: 1, title: 'Interrupt Occurs', stackOp: 'SP Unchanged', ifVal: 1, tfVal: 1, desc: 'Hardware pin signal (INTR/NMI) asserted or software INT instruction executed. Current instruction finishes execution.' },
+  { num: 2, title: 'Push Flags onto Stack', stackOp: 'SP  SP - 2 (Push FLAGS)', ifVal: 1, tfVal: 1, desc: 'CPU automatically pushes 16-bit Flags register onto stack to preserve condition codes and arithmetic status.' },
+  { num: 3, title: 'Clear IF and TF Flags', stackOp: 'SP Unchanged', ifVal: 0, tfVal: 0, desc: 'CPU automatically clears IF=0 (disabling nested maskable interrupts) and TF=0 (disabling single-step debug trap).' },
+  { num: 4, title: 'Push CS onto Stack', stackOp: 'SP  SP - 2 (Push CS)', ifVal: 0, tfVal: 0, desc: 'Current Code Segment (CS) register pushed onto stack to preserve return segment address.' },
+  { num: 5, title: 'Push IP onto Stack', stackOp: 'SP  SP - 2 (Push IP)', ifVal: 0, tfVal: 0, desc: 'Current Instruction Pointer (IP) of next instruction pushed onto stack. Total stack growth: 6 bytes.' },
+  { num: 6, title: 'Fetch new IP & CS from IVT', stackOp: 'SP Unchanged', ifVal: 0, tfVal: 0, desc: 'BIU reads 4-byte vector pointer from Interrupt Vector Table: IP from [N4], CS from [N4+2].' },
+  { num: 7, title: 'Execute the ISR', stackOp: 'SP Unchanged (In Routine)', ifVal: 0, tfVal: 0, desc: 'Processor branches to target ISR address in memory and executes the service routine handler code.' },
+  { num: 8, title: 'IRET: Pop IP, CS, Flags', stackOp: 'SP  SP + 6 (Pop IP, CS, Flags)', ifVal: 1, tfVal: 1, desc: 'IRET instruction executes: pops IP, pops CS, pops Flags in reverse order. SP restored to original position.' },
+  { num: 9, title: 'Resume Main Program', stackOp: 'SP at Original Base', ifVal: 1, tfVal: 1, desc: 'Caller flags, CS, and IP fully restored. Main program resumes seamless execution without context corruption.' }
+];
+
+function initTab6Modules() {
+  onISRIntNumChanged();
+  resetISRFlow();
+}
+
+function parseInterruptNumber(str) {
+  if (!str) return NaN;
+  const clean = str.trim().toUpperCase();
+  if (clean.endsWith('H')) {
+    const hexPart = clean.slice(0, -1);
+    if (/^[0-9A-F]{1,2}$/.test(hexPart)) {
+      return parseInt(hexPart, 16);
+    }
+    return NaN;
+  }
+  if (clean.startsWith('0X')) {
+    const hexPart = clean.slice(2);
+    if (/^[0-9A-F]{1,2}$/.test(hexPart)) {
+      return parseInt(hexPart, 16);
+    }
+    return NaN;
+  }
+  if (/^\d{1,3}$/.test(clean)) {
+    const num = parseInt(clean, 10);
+    if (num >= 0 && num <= 255) return num;
+  }
+  return NaN;
+}
+
+function onISRIntNumChanged() {
+  const inputElem = document.getElementById('in_isr_int_num');
+  const errElem = document.getElementById('err_isr_int_num');
+  if (!inputElem) return;
+
+  const parsed = parseInterruptNumber(inputElem.value);
+  if (isNaN(parsed) || parsed < 0 || parsed > 255) {
+    if (errElem) errElem.style.display = 'block';
+    return;
+  }
+
+  if (errElem) errElem.style.display = 'none';
+  isrIntNum = parsed;
+  updateIVTPanel();
+  updateISRDisplay();
+}
+
+function setISRPreset(valStr) {
+  const inputElem = document.getElementById('in_isr_int_num');
+  if (inputElem) inputElem.value = valStr;
+  onISRIntNumChanged();
+}
+
+function updateIVTPanel() {
+  const consoleElem = document.getElementById('ivtConsoleBody');
+  const badgeCategory = document.getElementById('badgeIvtCategory');
+  if (!consoleElem) return;
+
+  const baseAddr = (isrIntNum * 4) >>> 0;
+  const hexBase = baseAddr.toString(16).toUpperCase().padStart(5, '0');
+  const hexEnd = (baseAddr + 3).toString(16).toUpperCase().padStart(5, '0');
+
+  const isReserved = isrIntNum <= 31;
+  if (badgeCategory) {
+    badgeCategory.textContent = isReserved ? `Reserved Exception (Type ${isrIntNum})` : `User / System Service (Type ${isrIntNum})`;
+    badgeCategory.style.color = isReserved ? 'var(--accent-amber)' : 'var(--accent-secondary)';
+    badgeCategory.style.borderColor = isReserved ? 'var(--accent-amber)' : 'var(--accent-secondary)';
+  }
+
+  // Example synthetic ISR entry point based on type number
+  const exIP = ((0x1000 + isrIntNum * 8) & 0xFFFF).toString(16).toUpperCase().padStart(4, '0');
+  const exCS = ((0x0200 + (isrIntNum % 16) * 0x100) & 0xFFFF).toString(16).toUpperCase().padStart(4, '0');
+  const ipLow = exIP.substring(2, 4);
+  const ipHigh = exIP.substring(0, 2);
+  const csLow = exCS.substring(2, 4);
+  const csHigh = exCS.substring(0, 2);
+
+  const intHex = isrIntNum.toString(16).toUpperCase().padStart(2, '0');
+
+  consoleElem.innerHTML = `
+    <div class="console-row"><span class="console-key">// STEP 1: Interrupt Number</span><span class="console-val highlight font-bold">INT ${isrIntNum} (${intHex}H)</span></div>
+    <div class="console-row"><span class="console-key">// STEP 2: Multiply by 4 Bytes</span><span class="console-val highlight">${isrIntNum}  4 = ${baseAddr} (${hexBase}H)</span></div>
+    <div class="console-row"><span class="console-key">// STEP 3: 4-Byte IVT Slot in RAM</span><span class="console-val logic-1 font-bold">${hexBase}H to ${hexEnd}H (bottom 1 KB of memory)</span></div>
+    
+    <div class="table-wrapper" style="margin-top: 0.5rem;">
+      <table class="truth-table" style="font-size: 0.72rem;">
+        <thead>
+          <tr><th>Physical Address</th><th>Stored Field</th><th>Sample Stored Value</th><th>Resolved ISR Target</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>${hexBase}H</td><td>IP Low Byte</td><td style="color:var(--accent-secondary); font-family:var(--font-mono);">${ipLow}H (example)</td><td rowspan="2" style="font-family:var(--font-mono); font-weight:700; color:var(--accent-secondary); vertical-align:middle;">Target IP = ${exIP}H</td></tr>
+          <tr><td>${((baseAddr + 1) >>> 0).toString(16).toUpperCase().padStart(5, '0')}H</td><td>IP High Byte</td><td style="color:var(--accent-secondary); font-family:var(--font-mono);">${ipHigh}H (example)</td></tr>
+          <tr><td>${((baseAddr + 2) >>> 0).toString(16).toUpperCase().padStart(5, '0')}H</td><td>CS Low Byte</td><td style="color:var(--accent-primary); font-family:var(--font-mono);">${csLow}H (example)</td><td rowspan="2" style="font-family:var(--font-mono); font-weight:700; color:var(--accent-primary); vertical-align:middle;">Target CS = ${exCS}H</td></tr>
+          <tr><td>${hexEnd}H</td><td>CS High Byte</td><td style="color:var(--accent-primary); font-family:var(--font-mono);">${csHigh}H (example)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="font-size: 0.72rem; color: var(--text-muted); margin-top: 0.35rem;">
+      Formula: Vector Address = Interrupt Number  4. Next execution starts at target <strong>CS:IP = ${exCS}H:${exIP}H</strong>.
+    </div>
+  `;
+}
+
+function stepISRFlow() {
+  isrStageIndex = (isrStageIndex + 1) % 9;
+  updateISRDisplay();
+}
+
+function triggerISR() {
+  isrStageIndex = 0;
+  updateISRDisplay();
+}
+
+function resetISRFlow() {
+  if (autoIsrInterval) {
+    toggleAutoISR();
+  }
+  isrStageIndex = 0;
+  updateISRDisplay();
+}
+
+function toggleAutoISR() {
+  const btn = document.getElementById('btnAutoISR');
+  if (autoIsrInterval) {
+    clearInterval(autoIsrInterval);
+    autoIsrInterval = null;
+    if (btn) {
+      btn.innerHTML = ' Auto Play';
+      btn.classList.remove('btn-primary');
+      btn.classList.add('btn-ghost');
+    }
+  } else {
+    autoIsrInterval = setInterval(stepISRFlow, 1400);
+    if (btn) {
+      btn.innerHTML = ' Pause';
+      btn.classList.remove('btn-ghost');
+      btn.classList.add('btn-primary');
+    }
+  }
+}
+
+function updateISRDisplay() {
+  const stage = isr9Stages[isrStageIndex];
+
+  // 1. Update 9-Stage Strip Nodes
+  for (let s = 0; s < 9; s++) {
+    const node = document.getElementById(`isr_st_${s}`);
+    if (node) {
+      node.classList.toggle('active-state', s === isrStageIndex);
+    }
+  }
+
+  // 2. Update Header & Subheader Labels
+  const txtStage = document.getElementById('txtIsrCurrentStage');
+  if (txtStage) txtStage.textContent = `Stage ${stage.num} of 9: ${stage.title}`;
+
+  const badgeStack = document.getElementById('badgeIsrStackEffect');
+  if (badgeStack) badgeStack.textContent = `Stack: ${stage.stackOp}`;
+
+  const txtHeader = document.getElementById('txtIsrStageHeader');
+  if (txtHeader) txtHeader.textContent = `// STAGE ${stage.num}: ${stage.title.toUpperCase()}`;
+
+  // 3. Update IF and TF Flags display
+  const swIF = document.getElementById('sw_flag_if');
+  const valIF = document.getElementById('val_flag_if');
+  const swTF = document.getElementById('sw_flag_tf');
+  const valTF = document.getElementById('val_flag_tf');
+
+  if (swIF && valIF) {
+    swIF.classList.toggle('is-1', stage.ifVal === 1);
+    swIF.classList.toggle('is-0', stage.ifVal === 0);
+    valIF.textContent = stage.ifVal === 1 ? '1 (ENABLED)' : '0 (CLEARED)';
+  }
+
+  if (swTF && valTF) {
+    swTF.classList.toggle('is-1', stage.tfVal === 1);
+    swTF.classList.toggle('is-0', stage.tfVal === 0);
+    valTF.textContent = stage.tfVal === 1 ? '1 (ACTIVE)' : '0 (CLEARED)';
+  }
+
+  // 4. Update Hardware Stack Frame Visualization
+  const stackDisplay = document.getElementById('stackFrameDisplay');
+  if (stackDisplay) {
+    let stackHtml = '';
+    // Visual stack grows down as items pushed
+    // Stages:
+    // 0 (Stage 1): No pushes yet (SP = Base)
+    // 1 (Stage 2): Flags pushed
+    // 2 (Stage 3): Flags pushed, IF/TF cleared
+    // 3 (Stage 4): Flags, CS pushed
+    // 4 (Stage 5): Flags, CS, IP pushed (6 bytes total)
+    // 5 (Stage 6): Flags, CS, IP pushed (fetch IVT)
+    // 6 (Stage 7): Flags, CS, IP pushed (executing ISR)
+    // 7 (Stage 8): Popping in progress (IRET)
+    // 8 (Stage 9): Everything popped, SP at Base
+
+    const hasFlags = (isrStageIndex >= 1 && isrStageIndex <= 6);
+    const hasCS = (isrStageIndex >= 3 && isrStageIndex <= 6);
+    const hasIP = (isrStageIndex >= 4 && isrStageIndex <= 6);
+
+    stackHtml += `
+      <div style="display: flex; flex-direction: column; gap: 0.35rem; margin-top: 0.35rem;">
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.35rem 0.5rem; background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: var(--radius-xs); opacity: 0.7;">
+          <span>Stack Base (Original Memory)</span>
+          <span style="color: var(--text-muted); font-size: 0.7rem;">SP_initial = 1000H</span>
+        </div>
+        
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.35rem 0.5rem; background: ${hasFlags ? 'rgba(139, 124, 246, 0.15)' : 'var(--bg-subtle)'}; border: 1px solid ${hasFlags ? 'var(--accent-primary)' : 'var(--border-hairline)'}; border-radius: var(--radius-xs);">
+          <span style="font-weight: 600; color: ${hasFlags ? 'var(--accent-primary)' : 'var(--text-muted)'};">[SP+4] Flags Register (PSW)</span>
+          <span style="font-size: 0.7rem; color: ${hasFlags ? 'var(--accent-secondary)' : 'var(--text-muted)'};">${hasFlags ? 'Pushed (2 Bytes)' : 'Empty / Popped'}</span>
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.35rem 0.5rem; background: ${hasCS ? 'rgba(139, 124, 246, 0.15)' : 'var(--bg-subtle)'}; border: 1px solid ${hasCS ? 'var(--accent-primary)' : 'var(--border-hairline)'}; border-radius: var(--radius-xs);">
+          <span style="font-weight: 600; color: ${hasCS ? 'var(--accent-primary)' : 'var(--text-muted)'};">[SP+2] Return CS Register</span>
+          <span style="font-size: 0.7rem; color: ${hasCS ? 'var(--accent-secondary)' : 'var(--text-muted)'};">${hasCS ? 'Pushed (2 Bytes)' : 'Empty / Popped'}</span>
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.35rem 0.5rem; background: ${hasIP ? 'rgba(34, 197, 94, 0.15)' : 'var(--bg-subtle)'}; border: 1px solid ${hasIP ? '#22c55e' : 'var(--border-hairline)'}; border-radius: var(--radius-xs);">
+          <span style="font-weight: 600; color: ${hasIP ? '#22c55e' : 'var(--text-muted)'};">[SP+0] Return IP Register</span>
+          <span style="font-size: 0.7rem; color: ${hasIP ? '#22c55e' : 'var(--text-muted)'};">${hasIP ? 'Pushed (Top of Stack)' : 'Empty / Popped'}</span>
+        </div>
+      </div>
+      <div style="font-size: 0.7rem; color: var(--text-secondary); margin-top: 0.35rem;">
+        ${isrStageIndex === 0 || isrStageIndex === 8 ? 'Stack is clean (SP points to Base).' : (isrStageIndex === 7 ? 'IRET restores IP  CS  Flags in reverse order.' : 'Stack holds caller context; SP decremented by 6 bytes.')}
+      </div>
+    `;
+    stackDisplay.innerHTML = stackHtml;
+  }
+
+  // 5. Update Active Stage Explanation Console
+  const consoleElem = document.getElementById('isrConsoleBody');
+  if (consoleElem) {
+    consoleElem.innerHTML = `
+      <div class="console-row"><span class="console-key">Active Stage:</span><span class="console-val highlight font-bold">${stage.num}. ${stage.title}</span></div>
+      <div class="console-row"><span class="console-key">Stack Action:</span><span class="console-val logic-1 font-bold">${stage.stackOp}</span></div>
+      <div class="console-row"><span class="console-key">Hardware Operation:</span><span class="console-val">${stage.desc}</span></div>
+      <div class="console-row"><span class="console-key">Interrupt Flag (IF):</span><span class="console-val ${stage.ifVal ? 'logic-1' : 'logic-0'}">${stage.ifVal ? '1 (Interrupts Unmasked)' : '0 (Maskable Interrupts Blocked)'}</span></div>
+      <div class="console-row"><span class="console-key">Trap Flag (TF):</span><span class="console-val ${stage.tfVal ? 'logic-1' : 'logic-0'}">${stage.tfVal ? '1 (Debug Active)' : '0 (Disabled)'}</span></div>
+      <div class="console-row"><span class="console-key">Next Phase:</span><span class="console-val">${isrStageIndex < 8 ? `${isr9Stages[isrStageIndex + 1].num}. ${isr9Stages[isrStageIndex + 1].title}` : 'Cycle Complete  Ready for next interrupt'}</span></div>
+    `;
+  }
+}
